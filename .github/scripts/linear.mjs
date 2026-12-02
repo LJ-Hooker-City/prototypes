@@ -118,7 +118,13 @@ async function claim() {
 
   for (const issue of issues) {
     // Claim it straight away so the next poll doesn't pick it up again.
-    await moveTo(issue, (states) => states.find((s) => s.type === "started"));
+    // "In Review" is often a started-type state too, so skip it when claiming.
+    await moveTo(
+      issue,
+      (states) =>
+        states.find((s) => s.type === "started" && !/review/i.test(s.name)) ??
+        states.find((s) => s.type === "started"),
+    );
     await comment(issue.id, `🤖 Claude picked this up and is building it on \`develop\`. [Watch the run](${env.RUN_URL})`);
     console.log(`Claimed ${issue.identifier}: ${issue.title}`);
   }
