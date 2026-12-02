@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Contact Us · Tailwind Demo · Keystone Inspections</title>
+  <!-- Tailwind CSS 4 browser build (loaded from the internet). Good for prototypes. -->
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.1.11"></script>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased min-h-screen flex flex-col">
+
+  <!-- Framework info bar (part of the explorer, not the demo site) -->
+  <div class="bg-slate-900 text-slate-200 text-sm">
+    <div class="max-w-6xl mx-auto px-4 py-2 flex flex-wrap justify-between gap-2">
+      <span>You're viewing <strong class="text-white">Tailwind CSS 4</strong>: a simple contact form page.</span>
+      <a href="../index.html" class="underline hover:text-white">← Back to all frameworks</a>
+    </div>
+  </div>
+
+  <!-- Navigation bar (same as the Tailwind demo; links go back to the main demo page) -->
+  <nav class="bg-white/80 backdrop-blur border-b border-slate-200 sticky top-0 z-40">
+    <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
+      <a href="index.html" class="font-bold text-lg tracking-tight">🏠 Keystone <span class="text-sky-600">Inspections</span></a>
+      <button id="menuBtn" class="md:hidden p-2 rounded-lg hover:bg-slate-100" aria-label="Open menu">☰</button>
+      <div class="hidden md:flex items-center gap-8 text-sm font-medium">
+        <a href="index.html#services" class="hover:text-sky-600">Services</a>
+        <a href="index.html#pricing" class="hover:text-sky-600">Pricing</a>
+        <a href="index.html#report" class="hover:text-sky-600">Sample Report</a>
+        <a href="contact-form.html" class="text-sky-600">Contact</a>
+        <a href="index.html#book" class="bg-sky-600 text-white px-4 py-2 rounded-full hover:bg-sky-700 transition">Book an Inspection</a>
+      </div>
+    </div>
+    <div id="mobileMenu" class="hidden md:hidden border-t border-slate-200 px-4 py-3 space-y-2 text-sm font-medium bg-white">
+      <a href="index.html#services" class="block">Services</a>
+      <a href="index.html#pricing" class="block">Pricing</a>
+      <a href="index.html#report" class="block">Sample Report</a>
+      <a href="contact-form.html" class="block text-sky-600">Contact</a>
+    </div>
+  </nav>
+
+  <main class="flex-1 max-w-6xl w-full mx-auto px-4 py-16 space-y-20">
+
+    <!-- Contact form -->
+    <section id="contact" class="max-w-2xl mx-auto">
+      <p class="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-3">Form</p>
+      <h1 class="text-3xl sm:text-4xl font-bold tracking-tight">Contact Us</h1>
+      <p class="text-slate-600 mt-2 mb-8">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua.</p>
+
+      <form id="contactForm" class="bg-white rounded-2xl ring-1 ring-slate-200 p-6 sm:p-8 space-y-5">
+        <label class="block"><span class="text-sm font-medium">Name</span><input type="text" name="name" required class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-sky-500" placeholder="Lorem Ipsum"></label>
+        <label class="block"><span class="text-sm font-medium">Email</span><input type="email" name="email" required class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-sky-500" placeholder="lorem@ipsum.com"></label>
+        <label class="block"><span class="text-sm font-medium">Suburb</span><input type="text" name="suburb" required class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-sky-500" placeholder="Lorem Heights"></label>
+        <div><button type="submit" class="bg-sky-600 text-white font-semibold px-6 py-3 rounded-full hover:bg-sky-700 transition">Submit</button></div>
+      </form>
+
+      <!-- Thank-you message (shown after Submit) -->
+      <div id="thanks" class="hidden mt-6">
+        <p class="text-xs font-semibold uppercase tracking-wider text-slate-400 mb-3">Alert: success</p>
+        <div class="rounded-xl bg-emerald-50 text-emerald-800 border border-emerald-200 px-4 py-3" role="status">
+          <p class="font-semibold">Thank you<span id="thanksName"></span>!</p>
+          <p class="text-sm mt-1">Lorem ipsum dolor sit amet, consectetur adipiscing elit. This is a prototype, so nothing was sent.</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- Prompts for the AI agent (part of the explorer, not the demo site) -->
+    <section class="bg-slate-100 rounded-3xl p-6 sm:p-8">
+      <h2 class="text-2xl font-bold">💡 Try this with your AI agent</h2>
+      <p class="text-slate-600 mt-1 mb-5">Copy a prompt and paste it into your AI coding agent.</p>
+      <div class="space-y-3">
+        <div class="flex flex-col sm:flex-row gap-3 sm:items-center bg-white rounded-xl p-4" data-prompt><span class="prompt-text flex-1 font-mono text-sm">Add a Phone number field and a Message box to the Tailwind contact form page.</span><button class="copy shrink-0 border border-slate-300 rounded-full px-4 py-1.5 text-sm font-medium hover:border-sky-600">Copy</button></div>
+        <div class="flex flex-col sm:flex-row gap-3 sm:items-center bg-white rounded-xl p-4" data-prompt><span class="prompt-text flex-1 font-mono text-sm">On the Tailwind contact form page, put the form on the left and our office address and opening hours on the right.</span><button class="copy shrink-0 border border-slate-300 rounded-full px-4 py-1.5 text-sm font-medium hover:border-sky-600">Copy</button></div>
+        <div class="flex flex-col sm:flex-row gap-3 sm:items-center bg-white rounded-xl p-4" data-prompt><span class="prompt-text flex-1 font-mono text-sm">Make the Suburb field on the Tailwind contact form a drop-down list of suburbs to choose from.</span><button class="copy shrink-0 border border-slate-300 rounded-full px-4 py-1.5 text-sm font-medium hover:border-sky-600">Copy</button></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="bg-slate-900 text-slate-400 text-sm">
+    <div class="max-w-6xl mx-auto px-4 py-8 flex flex-wrap justify-between gap-2">
+      <span>© 2026 Keystone Inspections · Lorem ipsum dolor sit amet</span>
+      <span>Built with Tailwind CSS 4</span>
+    </div>
+  </footer>
+
+  <script>
+    // Tailwind is styles only, so these small scripts power the menu and the form.
+    document.getElementById('menuBtn').onclick = function () { document.getElementById('mobileMenu').classList.toggle('hidden'); };
+
+    // Prototype only: nothing is sent. Show the thank-you message instead.
+    document.getElementById('contactForm').onsubmit = function (e) {
+      e.preventDefault();
+      var name = this.elements.namedItem('name').value.trim();
+      document.getElementById('thanksName').textContent = name ? ', ' + name : '';
+      document.getElementById('thanks').classList.remove('hidden');
+      this.reset();
+    };
+
+    document.querySelectorAll('.copy').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var text = btn.closest('[data-prompt]').querySelector('.prompt-text').innerText;
+        var done = function () { var o = btn.textContent; btn.textContent = 'Copied!'; setTimeout(function () { btn.textContent = o; }, 1500); };
+        if (navigator.clipboard && window.isSecureContext) { navigator.clipboard.writeText(text).then(done); }
+        else { var ta = document.createElement('textarea'); ta.value = text; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); done(); }
+      });
+    });
+  </script>
+  <!-- 🎨 Style picker: change fonts, colours and borders (explorer tool, delete this line to remove) -->
+  <script src="../shared/style-picker.js" data-framework="tailwind"></script>
+</body>
+</html>
