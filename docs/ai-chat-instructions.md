@@ -19,7 +19,7 @@ Under **Settings → Secrets and variables → Actions**:
 
 The person asking for changes needs a GitHub account with collaborator access to the repo.
 
-**Linear tracking:** every build run is recorded in Linear. A new request creates a Linear issue (In Progress, linked to the GitHub issue). Each `@claude` tweak creates a sub-issue under it. When the run finishes, Claude's summary is added as a comment, and the issue moves to Done if the change was pushed. If Claude only had questions, the issue stays open. If the build failed, the comment links to the run log.
+**Linear tracking:** every build run is recorded in Linear. A new request creates a Linear issue (In Progress, linked to the GitHub issue). Each `@claude` tweak creates a sub-issue under it. When the run finishes, Claude's summary is added as a comment, and the issue moves to **In Review** (any state with "review" in its name, or Done if the team has none) if the change was pushed. If Claude only had questions, the issue stays open. If the build failed, the comment links to the run log.
 
 ### Claude
 

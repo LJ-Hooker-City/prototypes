@@ -2,7 +2,7 @@
 // No dependencies: runs on the Node that ships with GitHub's runners.
 //
 //   node linear.mjs start   -> creates the Linear issue for this run, prints outputs
-//   node linear.mjs finish  -> comments the result and moves it to Done when built
+//   node linear.mjs finish  -> comments the result and moves it to review (e.g. "In Review") when built
 //
 // A new GitHub request creates a Linear issue (linked to the GitHub issue).
 // Each "@claude" follow-up creates a sub-issue under it (linked to the comment).
@@ -47,6 +47,14 @@ async function stateOfType(teamId, type) {
     { id: teamId },
   );
   return team.states.nodes.filter((s) => s.type === type).sort((a, b) => a.position - b.position)[0];
+}
+
+async function stateNamed(teamId, pattern) {
+  const { team } = await gql(
+    `query($id: String!) { team(id: $id) { states { nodes { id name type position } } } }`,
+    { id: teamId },
+  );
+  return team.states.nodes.filter((s) => pattern.test(s.name)).sort((a, b) => a.position - b.position)[0];
 }
 
 async function findIssueForUrl(url) {
@@ -127,13 +135,16 @@ async function finish() {
   });
 
   if (outcome === "built") {
+    // Built changes go to review (a state with "review" in its name, e.g. "In Review").
+    // Teams without one fall back to the first "completed" state (Done).
     const { issue } = await gql(`query($id: String!) { issue(id: $id) { team { id } } }`, { id: issueId });
-    const done = await stateOfType(issue.team.id, "completed");
-    if (done) {
+    const target = (await stateNamed(issue.team.id, /review/i)) ?? (await stateOfType(issue.team.id, "completed"));
+    if (target) {
       await gql(`mutation($id: String!, $stateId: String!) { issueUpdate(id: $id, input: { stateId: $stateId }) { success } }`, {
         id: issueId,
-        stateId: done.id,
+        stateId: target.id,
       });
+      console.log(`Moved Linear issue to "${target.name}".`);
     }
   }
 }
