@@ -75,7 +75,7 @@ async function labelId() {
   if (issueLabels.nodes[0]) return issueLabels.nodes[0].id;
   const { issueLabelCreate } = await gql(
     `mutation($input: IssueLabelCreateInput!) { issueLabelCreate(input: $input) { issueLabel { id } } }`,
-    { input: { name: LABEL, color: "#7c3aed", description: "Claude builds this request and pushes to develop" } },
+    { input: { name: LABEL, color: "#7c3aed", description: "Claude builds this request on a branch and opens a pull request" } },
   );
   return issueLabelCreate.issueLabel.id;
 }
@@ -125,7 +125,7 @@ async function claim() {
         states.find((s) => s.type === "started" && !/review/i.test(s.name)) ??
         states.find((s) => s.type === "started"),
     );
-    await comment(issue.id, `🤖 Claude picked this up and is building it on \`develop\`. [Watch the run](${env.RUN_URL})`);
+    await comment(issue.id, `🤖 Claude picked this up and is building it on a new branch off \`main\`. [Watch the run](${env.RUN_URL})`);
     console.log(`Claimed ${issue.identifier}: ${issue.title}`);
   }
   output("issues", JSON.stringify(issues.map((i) => i.identifier)));
@@ -161,6 +161,7 @@ async function context() {
 
   output("issue_id", issue.id);
   output("identifier", issue.identifier);
+  output("title", issue.title);
   output("url", issue.url);
 }
 
@@ -172,7 +173,7 @@ async function finish() {
   const outcome = env.OUTCOME; // built | no-change | failed
 
   const header = {
-    built: `✅ Built and pushed to \`develop\` ([commit](${env.COMMIT_URL})). The site updates in about 2 minutes.`,
+    built: `✅ Built on \`${env.BRANCH}\` ([commit](${env.COMMIT_URL}))${env.PR_URL ? ` and opened for review: [pull request](${env.PR_URL})` : ""}. The preview site updates in about 2 minutes.`,
     "no-change": `❓ No change was made. Claude needs more information. Reply with a comment, then move this back to Todo to try again.`,
     failed: `⚠️ The build failed. See the [run log](${env.RUN_URL}). Move this back to Todo to try again.`,
   }[outcome] ?? `Run finished with outcome "${outcome}". [Run log](${env.RUN_URL})`;
