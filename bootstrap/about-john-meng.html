@@ -1,0 +1,143 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>About me · Bootstrap Demo</title>
+  <!-- Bootstrap 5 (loaded from the internet) -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css">
+  <style>
+    /* Leave room under the top of the screen when jumping to a section */
+    section[id] { scroll-margin-top: 1.5rem; }
+    /* Round photo placeholder */
+    .profile-photo { width: 160px; height: 160px; font-size: 4rem; }
+    @media (max-width: 575.98px) { .profile-photo { width: 120px; height: 120px; font-size: 3rem; } }
+  </style>
+</head>
+<body class="d-flex flex-column min-vh-100">
+
+  <!-- Framework info bar (part of the explorer, not the demo site) -->
+  <div class="bg-dark text-white small py-2">
+    <div class="container d-flex flex-wrap justify-content-between gap-2">
+      <span>You're viewing <strong>Bootstrap 5</strong>: a simple "About me" page.</span>
+      <a href="../index.html" class="link-light">← Back to all frameworks</a>
+    </div>
+  </div>
+
+  <!-- Navigation bar (same as the Bootstrap demo, plus a "More" drop-down menu) -->
+  <nav class="navbar navbar-expand-lg bg-body-tertiary border-bottom">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="index.html">🏠 Keystone Inspections</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav" aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="mainNav">
+        <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+          <li class="nav-item"><a class="nav-link" href="index.html#services">Services</a></li>
+          <li class="nav-item"><a class="nav-link" href="index.html#pricing">Pricing</a></li>
+          <li class="nav-item"><a class="nav-link" href="index.html#report">Sample Report</a></li>
+          <li class="nav-item"><a class="nav-link" href="index.html#book">Contact</a></li>
+          <!-- Bootstrap navbar drop-down menu -->
+          <li class="nav-item dropdown">
+            <a class="nav-link dropdown-toggle" href="#" role="button" data-bs-toggle="dropdown" aria-expanded="false">More</a>
+            <ul class="dropdown-menu dropdown-menu-lg-end">
+              <li><a class="dropdown-item" href="#about">About me</a></li>
+              <li><a class="dropdown-item" href="#contact">Get in touch</a></li>
+              <li><hr class="dropdown-divider"></li>
+              <li><a class="dropdown-item" href="../index.html#experiments">My experiments</a></li>
+            </ul>
+          </li>
+        </ul>
+        <a href="#contact" class="btn btn-primary ms-lg-3">Get in touch</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- Header -->
+  <header class="py-5 bg-primary-subtle">
+    <div class="container py-3">
+      <div class="row align-items-center g-4 text-center text-md-start">
+        <div class="col-md-auto">
+          <div class="profile-photo rounded-circle bg-body border border-4 border-white shadow-sm d-flex align-items-center justify-content-center mx-auto text-body-secondary" role="img" aria-label="Profile photo placeholder">👤</div>
+        </div>
+        <div class="col-md">
+          <span class="badge text-bg-primary mb-2">About me</span>
+          <h1 class="display-5 fw-bold mb-1">John Meng</h1>
+          <p class="lead text-body-secondary mb-0">Lorem ipsum dolor · Consectetur adipiscing</p>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="container py-5 flex-grow-1">
+
+    <!-- About me -->
+    <section id="about" class="mb-5">
+      <div class="row justify-content-center">
+        <div class="col-lg-8">
+          <h2 class="fw-bold mb-3">About me</h2>
+          <div class="card shadow-sm">
+            <div class="card-body p-4">
+              <p class="card-text mb-0">Lorem ipsum dolor sit amet, consectetur adipiscing elit. Integer nec odio praesent libero, sed cursus ante dapibus diam. Sed nisi nulla quis sem at nibh elementum imperdiet. Duis sagittis ipsum praesent mauris, fusce nec tellus sed augue semper porta. Mauris massa vestibulum lacinia arcu eget nulla.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Get in touch -->
+    <section id="contact" class="mb-5">
+      <div class="row justify-content-center">
+        <div class="col-lg-8">
+          <div class="p-4 p-md-5 rounded-3 bg-body-tertiary border text-center">
+            <h2 class="fw-bold mb-2">Get in touch</h2>
+            <p class="text-body-secondary mb-4">Class aptent taciti sociosqu ad litora torquent per conubia nostra, per inceptos himenaeos.</p>
+            <a href="#contact" class="btn btn-primary btn-lg">Send a message</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Prompts for the AI agent (part of the explorer, not the demo site) -->
+    <section class="p-4 rounded-3 bg-body-secondary">
+      <h2 class="h4 fw-bold">💡 Try this with your AI agent</h2>
+      <p class="text-body-secondary">Copy a prompt and paste it into your AI coding agent.</p>
+      <div class="vstack gap-2">
+        <div class="d-flex gap-3 align-items-center bg-body p-3 rounded" data-prompt><span class="prompt-text flex-grow-1 font-monospace small">Make a copy of the John Meng about page that adds a row of skill badges and a short timeline of past jobs.</span><button class="btn btn-sm btn-outline-primary copy">Copy</button></div>
+        <div class="d-flex gap-3 align-items-center bg-body p-3 rounded" data-prompt><span class="prompt-text flex-grow-1 font-monospace small">Make the "Send a message" button on the John Meng page open a pop-up contact form (a Bootstrap modal).</span><button class="btn btn-sm btn-outline-primary copy">Copy</button></div>
+        <div class="d-flex gap-3 align-items-center bg-body p-3 rounded" data-prompt><span class="prompt-text flex-grow-1 font-monospace small">Make a dark mode copy of the John Meng about page. Bootstrap has dark mode built in.</span><button class="btn btn-sm btn-outline-primary copy">Copy</button></div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-dark text-white-50 py-4">
+    <div class="container d-flex flex-wrap justify-content-between gap-2 small">
+      <span>© 2026 · Lorem ipsum dolor sit amet</span>
+      <span>Built with Bootstrap 5</span>
+    </div>
+  </footer>
+
+  <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+  <script>
+    // On a phone, close the collapsed menu after tapping a link that jumps within this page
+    document.querySelectorAll('#mainNav a[href^="#"]:not([data-bs-toggle])').forEach(function (link) {
+      link.addEventListener('click', function () {
+        var menu = document.getElementById('mainNav');
+        if (menu.classList.contains('show')) { bootstrap.Collapse.getOrCreateInstance(menu).hide(); }
+      });
+    });
+
+    document.querySelectorAll('.copy').forEach(function (btn) {
+      btn.addEventListener('click', function () {
+        var text = btn.closest('[data-prompt]').querySelector('.prompt-text').innerText;
+        var done = function () { var o = btn.textContent; btn.textContent = 'Copied!'; setTimeout(function () { btn.textContent = o; }, 1500); };
+        if (navigator.clipboard && window.isSecureContext) { navigator.clipboard.writeText(text).then(done); }
+        else { var ta = document.createElement('textarea'); ta.value = text; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); ta.remove(); done(); }
+      });
+    });
+  </script>
+  <!-- 🎨 Style picker: change fonts, colours and borders (explorer tool, delete this line to remove) -->
+  <script src="../shared/style-picker.js" data-framework="bootstrap"></script>
+</body>
+</html>
