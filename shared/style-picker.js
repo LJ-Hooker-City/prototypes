@@ -1,25 +1,24 @@
 /* =====================================================================
-   🎨 Style picker (explorer tool, not part of the demo site)
+   🎨 Style picker (prototype tool, not part of the real site)
 
-   Adds a round 🎨 button to the bottom-left of a demo page. It opens a
+   Adds a round 🎨 button to the bottom-left of every page. It opens a
    panel for changing fonts, colours and borders live. Choices are saved
-   in this browser only (per page) and "Reset" puts everything back.
+   in this browser only, apply to every page, and "Reset all" puts
+   everything back.
 
    Each page loads it with ONE line just before </body>:
-     <script src="../shared/style-picker.js" data-framework="bootstrap"></script>
-   data-framework is one of: bootstrap, tailwind, bulma, materialize, foundation
-
-   Modelled on the token picker in ../Music_website_Ryan_Berlin/index.html.
+     <script src="shared/style-picker.js"></script>
    To remove it from a page, delete that one <script> line.
+
+   It works by re-tinting Tailwind's colour palette, so pages should keep using
+   sky-* for the main colour and slate-* for text, backgrounds and borders.
    ===================================================================== */
 (function () {
-  var me = document.currentScript;
-  var FW = (me && me.getAttribute('data-framework')) || 'bootstrap';
 
   /* ---------- Fonts: [label, CSS font-family, Google Fonts spec or null] ---------- */
   var SANS = ', system-ui, -apple-system, "Segoe UI", Roboto, sans-serif';
   var FONTS = [
-    ['Framework default', '', null],
+    ['Site default', '', null],
     ['System sans',       'system-ui, -apple-system, "Segoe UI", Roboto, sans-serif', null],
     ['System serif',      'Georgia, "Times New Roman", serif', null],
     ['System mono',       'ui-monospace, Menlo, Consolas, monospace', null],
@@ -99,54 +98,15 @@
                  borderStyle: 'Border style', radius: 'Corner roundness' };
   COLOUR_TOKENS.forEach(function (c) { LABELS[c[0]] = c[1]; });
 
-  var HEADINGS = 'h1,h2,h3,h4,h5,h6,.h1,.h2,.h3,.h4,.h5,.h6,.title,.subtitle,.display-4,.card-title,.card-header-title,.modal-title,.modal-card-title,.navbar-brand,.brand-logo,.menu-text,.title-bar-title';
+  var HEADINGS = 'h1,h2,h3,h4,h5,h6';
 
-  /* ---------- Per-framework translations ----------
-     defaults: what each control shows before you change it (the framework's own look)
+  /* ---------- How each control maps onto the Tailwind pages ----------
+     defaults: what each control shows before you change it (the site's own look)
      boxes:    things that get the border thickness/style/colour
-     round:    things that get the corner roundness (where the framework has no variable for it)
      cards:    things that get the "Cards and panels" colour
      dark:     dark/coloured areas whose headings should stay as they are
-     css(v, has): extra framework-specific CSS                                        */
+     css(v, has): extra Tailwind-specific CSS                                        */
   var ADAPTERS = {
-    bootstrap: {
-      defaults: { primary: '#0d6efd', bg: '#ffffff', text: '#212529', heading: '#212529', card: '#ffffff', nav: '#f8f9fa', border: '#dee2e6', borderWidth: 1, borderStyle: 'solid', radius: 6 },
-      boxes: '.card, .list-group-item, .accordion-item, .modal-content, .form-control, .form-select, .border, .border-bottom, .border-top, .border-start, .border-end',
-      cards: '.card, .list-group-item:not(.active), .accordion-item, .accordion-button.collapsed, .modal-content',
-      dark: '.bg-dark, .text-bg-dark, .text-bg-primary, .text-white',
-      navLinks: '.navbar .nav-link, .navbar-brand',
-      css: function (v, has) {
-        var o = '';
-        if (has.primary) {
-          var P = v.primary, T = onColour(P), D = shade(P, 15), D2 = shade(P, 25);
-          o += ':root{--bs-primary:' + P + ';--bs-primary-rgb:' + rgbStr(P) + ';--bs-link-color:' + P + ';--bs-link-color-rgb:' + rgbStr(P) +
-               ';--bs-link-hover-color:' + D + ';--bs-primary-bg-subtle:' + mix(P, 14, v.bg) + ';--bs-primary-border-subtle:' + mix(P, 40, v.bg) +
-               ';--bs-primary-text-emphasis:' + shade(P, 40) + '}\n';
-          o += '.btn-primary{--bs-btn-bg:' + P + ';--bs-btn-border-color:' + P + ';--bs-btn-color:' + T + ';--bs-btn-hover-color:' + T + ';--bs-btn-active-color:' + T +
-               ';--bs-btn-hover-bg:' + D + ';--bs-btn-hover-border-color:' + D + ';--bs-btn-active-bg:' + D2 + ';--bs-btn-active-border-color:' + D2 +
-               ';--bs-btn-disabled-bg:' + P + ';--bs-btn-disabled-border-color:' + P + '}\n';
-          o += '.btn-outline-primary{--bs-btn-color:' + P + ';--bs-btn-border-color:' + P + ';--bs-btn-hover-bg:' + P + ';--bs-btn-hover-border-color:' + P +
-               ';--bs-btn-active-bg:' + P + ';--bs-btn-active-border-color:' + P + ';--bs-btn-hover-color:' + T + ';--bs-btn-active-color:' + T + '}\n';
-          o += '.btn-link{--bs-btn-color:' + P + ';--bs-btn-hover-color:' + D + '}\n';
-          o += '.nav-pills{--bs-nav-pills-link-active-bg:' + P + '}.nav{--bs-nav-link-color:' + P + ';--bs-nav-link-hover-color:' + D + '}\n';
-          o += '.pagination{--bs-pagination-color:' + P + ';--bs-pagination-hover-color:' + D + ';--bs-pagination-active-bg:' + P + ';--bs-pagination-active-border-color:' + P + ';--bs-pagination-focus-color:' + D + '}\n';
-          o += '.progress,.progress-stacked{--bs-progress-bar-bg:' + P + '}.list-group{--bs-list-group-active-bg:' + P + ';--bs-list-group-active-border-color:' + P + '}\n';
-          o += '.accordion{--bs-accordion-active-color:' + shade(P, 30) + ';--bs-accordion-active-bg:' + mix(P, 12, v.bg) + ';--bs-accordion-btn-focus-box-shadow:0 0 0 .25rem ' + mix(P, 25, 'transparent') + '}\n';
-          o += '.form-check-input:checked{background-color:' + P + ';border-color:' + P + '}\n';
-          o += '.form-control:focus,.form-select:focus,.form-check-input:focus{border-color:' + mix(P, 55, 'white') + ';box-shadow:0 0 0 .25rem ' + mix(P, 25, 'transparent') + '}\n';
-        }
-        if (has.bg) o += ':root{--bs-body-bg:' + v.bg + ';--bs-body-bg-rgb:' + rgbStr(v.bg) + ';--bs-tertiary-bg:' + mix(v.text, 4, v.bg) + ';--bs-secondary-bg:' + mix(v.text, 9, v.bg) + '}\n.bg-body-tertiary:not(.navbar){background-color:' + mix(v.text, 4, v.bg) + '!important}\n';
-        if (has.text) o += ':root{--bs-body-color:' + v.text + ';--bs-body-color-rgb:' + rgbStr(v.text) + ';--bs-secondary-color:' + mix(v.text, 72, 'transparent') + '}\n';
-        if (has.heading) o += ':root{--bs-emphasis-color:' + v.heading + ';--bs-emphasis-color-rgb:' + rgbStr(v.heading) + '}\n';
-        if (has.bg || has.text) o += '.table{--bs-table-bg:transparent;--bs-table-color:' + v.text + ';--bs-table-striped-color:' + v.text + ';--bs-table-hover-color:' + v.text + ';--bs-table-striped-bg:' + mix(v.text, 6, 'transparent') + ';--bs-table-hover-bg:' + mix(v.text, 9, 'transparent') + '}' +
-                                     '.table-light{--bs-table-bg:' + mix(v.text, 7, v.bg) + ';--bs-table-color:' + v.heading + '}\n';
-        if (has.border) o += ':root{--bs-border-color:' + v.border + ';--bs-border-color-translucent:' + v.border + '}\n';
-        if (has.radius) { var r = v.radius; o += ':root{--bs-border-radius:' + r + 'px;--bs-border-radius-sm:' + r * 0.66 + 'px;--bs-border-radius-lg:' + r * 1.33 + 'px;--bs-border-radius-xl:' + r * 2 + 'px;--bs-border-radius-xxl:' + r * 3 + 'px}\n'; }
-        if (has.nav) o += '.navbar{--bs-navbar-color:' + mix(onColour(v.nav), 80, 'transparent') + ';--bs-navbar-hover-color:' + onColour(v.nav) + ';--bs-navbar-active-color:' + onColour(v.nav) + ';--bs-navbar-brand-color:' + onColour(v.nav) + ';--bs-navbar-brand-hover-color:' + onColour(v.nav) + '}\n';
-        return o;
-      }
-    },
-
     tailwind: {
       defaults: { primary: '#0284c7', bg: '#f8fafc', text: '#1e293b', heading: '#1e293b', card: '#ffffff', nav: '#ffffff', border: '#e2e8f0', borderWidth: 1, borderStyle: 'solid', radius: 8 },
       boxes: '.ring-1, .border',
@@ -172,104 +132,13 @@
         if (has.nav) o += '#mobileMenu{background-color:' + v.nav + '!important}\n';
         return o;
       }
-    },
-
-    bulma: {
-      defaults: { primary: '#00d1b2', bg: '#ffffff', text: '#4a4f5a', heading: '#2b2f37', card: '#ffffff', nav: '#ffffff', border: '#d5d9e0', borderWidth: 0, borderStyle: 'solid', radius: 6 },
-      boxes: '.card, .box, .panel, .message, .notification, .modal-card, .input, .textarea, .select select, .table-container',
-      round: '.card, .box, .panel, .message, .notification, .modal-card, .button:not(.is-rounded), .input, .textarea, .select select, .tag:not(.is-rounded), .demo-cell, .pagination-link',
-      cards: '.card, .box, .panel, .modal-card-body',
-      dark: '.hero, .has-background-dark, .message-header, .panel-heading, .notification, .has-text-white',
-      navLinks: '.navbar-item:not(.button):not(.buttons), .navbar-burger',
-      css: function (v, has) {
-        var o = '';
-        function hslVars(name, hex, lightText) {
-          var c = hslOf(hex);
-          return '--bulma-' + name + '-h:' + c.h + 'deg;--bulma-' + name + '-s:' + c.s + '%;--bulma-' + name + '-l:' + c.l + '%;--bulma-' + name + '-invert-l:' + (lightText ? 100 : 4) + '%;' +
-                 '--bulma-' + name + '-on-scheme-l:' + (isLight(v.bg) ? Math.min(c.l, 40) : Math.max(c.l, 65)) + '%;';
-        }
-        if (has.primary) {
-          var P = v.primary, light = !isLight(P);
-          o += ':root{' + hslVars('primary', P, light) + hslVars('link', P, light) + '}\n';
-          o += '.hero.is-primary{background-color:' + P + ';color:' + onColour(P) + '}.hero.is-primary :is(.title,.subtitle,a:not(.button)){color:' + onColour(P) + '}\n';
-          o += '.button.is-primary,.tag.is-primary,.panel.is-primary .panel-heading{background-color:' + P + ';color:' + onColour(P) + '}.button.is-primary:hover{background-color:' + shade(P, 10) + '}\n';
-          o += '.button.is-primary.is-outlined{background-color:transparent;color:' + P + ';border-color:' + P + '}.button.is-primary.is-outlined:hover{background-color:' + P + ';color:' + onColour(P) + '}\n';
-          o += '.hero .box,.hero .card{color:' + v.text + '}.hero.is-primary .box :is(.title,.subtitle),.hero.is-primary .card :is(.title,.subtitle){color:' + v.heading + '}.hero .tag.is-light{color:#363636!important}\n';
-          o += '.has-background-primary-light{background-color:' + mix(P, 12, v.bg) + '!important}.demo-cell{background:' + mix(P, 16, v.bg) + '}\n';
-          o += '.tabs li.is-active a{color:' + P + ';border-bottom-color:' + P + '}.pagination-link.is-current{background-color:' + P + ';border-color:' + P + ';color:' + onColour(P) + '}\n';
-          o += '.progress::-webkit-progress-value{background-color:' + P + '}.progress::-moz-progress-bar{background-color:' + P + '}\n';
-        }
-        if (has.bg) o += ':root{--bulma-body-background-color:' + v.bg + ';--bulma-scheme-main:' + v.bg + ';--bulma-scheme-main-bis:' + mix(v.text, 3, v.bg) + ';--bulma-scheme-main-ter:' + mix(v.text, 6, v.bg) + ';--bulma-background:' + mix(v.text, 5, v.bg) + '}\n';
-        if (has.text) o += ':root{--bulma-text:' + v.text + ';--bulma-body-color:' + v.text + '}.content,.label,.menu-list a{color:' + v.text + '}\n';
-        if (has.heading) o += ':root{--bulma-text-strong:' + v.heading + '}\n';
-        if (has.card || has.text) o += ':is(.box,.card) .has-text-dark{color:' + v.text + '!important}\n';
-        if (has.border) o += ':root{--bulma-border:' + v.border + ';--bulma-border-weak:' + v.border + '}\n';
-        if (has.nav) o += '.navbar-menu{background-color:' + v.nav + '}\n';
-        return o;
-      }
-    },
-
-    materialize: {
-      defaults: { primary: '#009688', bg: '#fafafa', text: '#212121', heading: '#212121', card: '#ffffff', nav: '#009688', border: '#e0e0e0', borderWidth: 0, borderStyle: 'solid', radius: 2 },
-      boxes: '.card:not(.blue-grey), .card-panel, .collection, .collapsible, .modal, .chip, .tabs',
-      round: '.card, .card-panel, .collection, .collapsible, .modal, .btn, .btn-large, .btn-small, .btn-flat, .demo-cell, .badge, .pagination li',
-      cards: '.card:not(.blue-grey), .card-panel:not(.teal), .collection-item:not(.active), .collapsible-header, .collapsible-body, .modal, .modal .modal-footer, .card .card-reveal, .card-tabs, .card-tabs .tabs',
-      dark: '.page-footer, .blue-grey, .card-panel.teal, .grey.darken-4, nav, .white-text, .carousel',
-      navLinks: 'body > nav a, body > nav .brand-logo',
-      css: function (v, has) {
-        var o = '';
-        if (has.primary) {
-          var P = v.primary, T = onColour(P), B = v.bg;
-          o += '.teal{background-color:' + P + '!important}.teal.lighten-5{background-color:' + mix(P, 8, B) + '!important}.teal.lighten-4{background-color:' + mix(P, 28, B) + '!important}' +
-               '.teal.lighten-1{background-color:' + mix(P, 85, 'white') + '!important}.teal.darken-2{background-color:' + shade(P, 22) + '!important}\n';
-          o += '.teal-text{color:' + P + '!important}.btn:not(.btn-flat),.btn-large:not(.btn-flat),.btn-small:not(.btn-flat),.btn-floating{background-color:' + P + '}.btn.teal,.btn-large.teal,.btn-small.teal,.btn-floating.teal,.chip.teal{color:' + T + '!important}\n';
-          o += '.tabs .tab a,.tabs .tab a:hover,.tabs .tab a.active{color:' + P + '}.tabs .indicator{background-color:' + P + '}.tabs .tab a:focus.active{background-color:' + mix(P, 12, 'transparent') + '}\n';
-          o += '.collection .collection-item.active,.pagination li.active{background-color:' + P + '}.demo-cell{background:' + mix(P, 28, B) + '}a{color:' + P + '}\n';
-          o += '[type="checkbox"].filled-in:checked+span:not(.lever):after{border-color:' + P + ';background-color:' + P + '}.switch label input[type=checkbox]:checked+.lever{background-color:' + mix(P, 45, 'white') + '}.switch label input[type=checkbox]:checked+.lever:after{background-color:' + P + '}\n';
-          o += 'input:not([type]):focus:not([readonly]),input[type=text]:focus:not([readonly]),input[type=email]:focus:not([readonly]),input[type=tel]:focus:not([readonly]),textarea.materialize-textarea:focus:not([readonly]){border-bottom-color:' + P + '!important;box-shadow:0 1px 0 0 ' + P + '!important}' +
-               '.input-field input:focus+label,.input-field textarea:focus+label,.input-field .prefix.active{color:' + P + '!important}.spinner-green-only{border-color:' + P + '}\n';
-        }
-        if (has.text) o += 'body{color:' + v.text + '}\n';
-        if (has.bg || has.text || has.card) o += 'table.striped>tbody>tr:nth-child(odd),table.highlight>tbody>tr:hover{background-color:' + mix(v.text, 7, 'transparent') + '}\n';
-        if (has.nav) o += 'body > nav, body > nav.teal, .sidenav{background-color:' + v.nav + '!important}\n';
-        return o;
-      }
-    },
-
-    foundation: {
-      defaults: { primary: '#1779ba', bg: '#fefefe', text: '#0a0a0a', heading: '#0a0a0a', card: '#fefefe', nav: '#e6e6e6', border: '#e6e6e6', borderWidth: 1, borderStyle: 'solid', radius: 0 },
-      boxes: '.card, .callout, .accordion, .accordion-content, .tabs, .tabs-content, .reveal, input[type=text], input[type=email], input[type=tel], input[type=date], select, textarea',
-      round: '.card, .callout, .accordion, .tabs, .tabs-content, .reveal, .button, .label, .badge, input[type=text], input[type=email], input[type=tel], input[type=date], select, textarea, .demo-cell, .progress, .pagination a, .pagination .current',
-      cards: '.card, .accordion, .accordion-content, .accordion-title, .tabs, .tabs-content, .reveal, .callout:not(.primary):not(.success):not(.warning):not(.alert):not(.secondary)',
-      dark: '.hero, .info-bar, footer, .orbit, .card-divider',
-      navLinks: '.top-bar a:not(.button), .top-bar .menu-text, .title-bar',
-      css: function (v, has) {
-        var o = '';
-        var NOTS = ':not(.secondary):not(.success):not(.warning):not(.alert)';
-        if (has.primary) {
-          var P = v.primary, T = onColour(P), D = shade(P, 15);
-          o += 'a{color:' + P + '}a:hover,a:focus{color:' + D + '}\n';
-          o += '.button' + NOTS + ':not(.hollow):not(.clear){background-color:' + P + ';color:' + T + '}.button' + NOTS + ':not(.hollow):not(.clear):hover,.button' + NOTS + ':not(.hollow):not(.clear):focus{background-color:' + D + ';color:' + T + '}\n';
-          o += '.button.hollow' + NOTS + ',.button.clear' + NOTS + '{color:' + P + ';border-color:' + P + '}\n';
-          o += '.badge' + NOTS + ',.label' + NOTS + ',.progress-meter,.menu .is-active>a,.pagination .current,.switch-input:checked~.switch-paddle,.orbit-bullets button.is-active{background-color:' + P + ';color:' + T + '}\n';
-          o += '.callout.primary{background-color:' + mix(P, 14, v.bg) + '}.tabs-title>a,.accordion-title,.breadcrumbs a,.pagination a{color:' + P + '}.tabs-title>a:focus,.tabs-title>a[aria-selected=true]{color:' + P + ';background:' + mix(P, 10, v.bg) + '}\n';
-          o += '.hero{background:linear-gradient(135deg,' + P + ',' + shade(P, 35) + ');color:' + T + '}.demo-cell{background:' + mix(P, 16, v.bg) + '}\n';
-          o += '.dropdown.menu>li.is-dropdown-submenu>a::after{border-top-color:' + P + '}\n';
-        }
-        if (has.bg) o += '.top-bar ul ul, .dropdown.menu .is-dropdown-submenu{background-color:' + v.bg + '}\n';
-        if (has.text) o += 'body, p, li, label{color:' + v.text + '}\n';
-        if (has.bg || has.text || has.card) o += 'table thead,table tbody,table tfoot{background-color:' + v.card + '!important;color:' + v.text + '}table thead{background-color:' + mix(v.text, 6, v.card) + '!important;color:' + v.heading + '}' +
-                                                'table tbody tr,table.unstriped tbody tr{background-color:transparent}table:not(.unstriped) tbody tr:nth-child(even){background-color:' + mix(v.text, 5, v.card) + '}table.hover tbody tr:hover{background-color:' + mix(v.text, 9, v.card) + '}table thead,table tbody,table tfoot,table tbody tr{border-color:' + v.border + '}\n';
-        if (has.nav) o += '.top-bar ul{background-color:' + v.nav + '!important}\n';
-        return o;
-      }
     }
   };
-  var A = ADAPTERS[FW] || ADAPTERS.bootstrap;
+  var A = ADAPTERS.tailwind;
 
   /* ---------- Saved state ---------- */
   var DEFAULTS = Object.assign({ fontBody: '', fontHeading: '' }, A.defaults);
-  var KEY = 'keystone-style-picker:' + location.pathname;
+  var KEY = 'keystone-style-picker';
   var saved = {};
   try { saved = JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) {}
   function save() { try { localStorage.setItem(KEY, JSON.stringify(saved)); } catch (e) {} }
@@ -283,7 +152,7 @@
     Object.keys(DEFAULTS).forEach(function (t) { v[t] = val(t); has[t] = t in saved; });
     var o = '';
     if (has.fontBody) o += 'body, button, input, optgroup, select, textarea, .button, .btn{font-family:' + v.fontBody + '}\n';
-    if (has.fontHeading) o += ':is(' + HEADINGS + (FW === 'tailwind' ? ', nav a.font-bold' : '') + '):not(#sp-panel *){font-family:' + v.fontHeading + '!important}\n';
+    if (has.fontHeading) o += ':is(' + HEADINGS + ', nav a.font-bold' + '):not(#sp-panel *){font-family:' + v.fontHeading + '!important}\n';
     if (has.bg) o += 'html, body{background-color:' + v.bg + '!important}\n';
     if (has.text) o += 'body{color:' + v.text + '}\n';
     if (has.heading) {
@@ -292,14 +161,13 @@
     }
     if (has.card) o += A.cards.split(',').map(function (s) { return s.trim(); }).join(', ') + '{background-color:' + v.card + '!important}\n';
     if (has.nav) {
-      var navSel = { bootstrap: 'nav.navbar', tailwind: 'body > nav', bulma: 'nav.navbar', materialize: 'body > nav', foundation: '.top-bar, .title-bar' }[FW];
+      var navSel = 'body > nav';
       o += navSel + '{background-color:' + v.nav + '!important}\n' + A.navLinks + '{color:' + onColour(v.nav) + '!important}\n';
     }
     if (has.borderWidth || has.borderStyle || has.border) {
-      var w = (has.borderWidth || v.borderWidth > 0) ? v.borderWidth : 1;   // picking a style/colour on a borderless framework shows a 1px line
+      var w = (has.borderWidth || v.borderWidth > 0) ? v.borderWidth : 1;   // picking a style/colour with thickness 0 still shows a 1px line
       o += A.boxes + '{border-width:' + w + 'px!important;border-style:' + v.borderStyle + '!important;border-color:' + v.border + '!important}\n';
     }
-    if (has.radius && A.round) o += A.round + '{border-radius:' + v.radius + 'px!important}\n';
     o += A.css(v, has);
     styleEl.textContent = o;
   }
@@ -528,16 +396,15 @@
 
   panel.querySelector('#sp-copy').addEventListener('click', function (e) {
     var btn = e.currentTarget;
-    var page = location.pathname.split('/').slice(-2).join('/');
     var keys = Object.keys(saved);
     var lines = keys.length ? keys.map(function (t) {
       var v = saved[t];
       if (t === 'fontBody' || t === 'fontHeading') { var f = fontByValue(v); v = f ? f[0] : v; }
       if (t === 'borderWidth' || t === 'radius') v += 'px';
       return '- ' + (LABELS[t] || t) + ': ' + v;
-    }) : ['- (no changes yet, this is the framework’s default look)'];
-    var text = 'Style picker choices for ' + page + ':\n' + lines.join('\n') +
-      '\n\nPlease make a copy of this page with these fonts, colours and borders built in, using the framework’s own settings where possible.';
+    }) : ['- (no changes yet, this is the site’s default look)'];
+    var text = 'Style picker choices for the Keystone Inspections site:\n' + lines.join('\n') +
+      '\n\nPlease build these fonts, colours and borders into every page of the site, using Tailwind’s own theme settings where possible.';
     var done = function (msg) { btn.textContent = msg; setTimeout(function () { btn.textContent = '📋 Copy my choices'; }, 1600); };
     if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(function () { done('Copied!'); }, fallback);
     else fallback();

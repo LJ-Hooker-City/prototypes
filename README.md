@@ -1,23 +1,37 @@
-# Framework Explorer
+# Keystone Inspections (prototype)
 
-See how five web design toolkits (Bootstrap, Tailwind, Bulma, Materialize, Foundation) look, and try new designs with your AI coding agent.
+A prototype website for a pretend property inspection business, built with **Tailwind CSS**. Use it to try out designs and wording by asking an AI agent for changes.
+
+Live preview: **https://lj-hooker-city.github.io/prototypes/**
 
 ## First-time setup
 
-New to this? Follow the step-by-step **[setup guide for Windows](docs/setup.md)**. It shows how to open PowerShell, install everything, download the project and start your AI agent. Every command has a copy button.
+New to this? Follow the step-by-step **[setup guide for Windows](docs/setup.md)**. Prefer not to install anything? You can **[ask for changes through Linear](docs/ai-chat-instructions.md)** instead.
 
-## Getting started
+## Looking around
 
 1. Double-click **`index.html`** to open it in your web browser. You need to be online.
-2. Click any framework card. It opens in a new tab.
-3. Scroll through the page. Every framework shows the same pretend property inspection website, so you can compare them fairly. The **Layout & Containers** section shows lots of ways to lay out content: cards, grids, lists, accordions and more.
-4. Click the round **🎨** button at the bottom-left of any framework page to change the fonts, colours and borders. Your choices are saved in your browser; **Reset all** puts the page back. **Copy my choices** gives you a message to paste to your AI agent so it can build that look into a new page.
-5. At the bottom of each page, copy a prompt and paste it into your AI agent (for example Claude Code, opened in this folder).
-6. Go back to the home page and refresh it. New designs show up under **My experiments**.
+2. Use the top menu to visit **Services**, the **Sample report** and the **Booking** page.
+3. Click the round **🎨** button at the bottom-left to change the fonts, colours and borders. Your choices apply to every page and are saved in your browser. **Reset all** puts everything back, and **Copy my choices** gives you a message to paste to your AI agent so it builds that look into the site.
+
+## Changing the words
+
+Every word on the site lives in the **`content`** folder, one file per page:
+
+| File | Page |
+|---|---|
+| `content/site.js` | Every page: brand name, top menu, footer, phone and email |
+| `content/home.js` | Home page |
+| `content/services.js` | Services page |
+| `content/sample-report.js` | Sample report page |
+| `content/book.js` | Booking page |
+
+Just ask your AI agent in plain English, for example *"change the hero heading to 'Buy with confidence'"* or *"add a FAQ about how much it costs"*. It knows to edit these files.
+
+Brave enough to edit one yourself? Open the file in a text editor, change only the words between the "quotes", save, and refresh the page. If something looks broken, undo your change (or ask your AI to fix it).
 
 ## Tips for talking to your AI
 
-- Use the grey labels on each page to name things: *"make the horizontal card bigger"*, *"put the accordion next to the sidebar"*.
+- Name the section: *"the pricing cards"*, *"the FAQ"*, *"the How it works steps"*, *"the ratings pop-up on the sample report"*.
 - Be specific about feelings: *"more trustworthy"*, *"less cluttered"*, *"friendlier"*.
-- Ask for options: *"show me three versions"*.
-- Your AI always makes a **copy**, so the originals never break and you can always go back.
+- Want to compare? Ask for an alternative version as a separate page: *"make a dark version of the home page as a separate page so I can compare"*.

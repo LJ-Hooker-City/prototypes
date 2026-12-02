@@ -158,7 +158,7 @@ jobs:
             }
           claude_args: >-
             --max-turns 60
-            --allowedTools "Read,Edit,Write,Glob,Grep,Bash(git status:*),Bash(git diff:*),Bash(git log:*),Bash(git add:*),Bash(git commit:*)"
+            --allowedTools "Read,Edit,Write,Glob,Grep,Skill,Bash(node .claude/skills/copy-changes/check-copy.mjs),Bash(git status:*),Bash(git diff:*),Bash(git log:*),Bash(git add:*),Bash(git commit:*)"
           prompt: |
             You are working in the repository ${{ github.repository }}, checked out on the branch
             `${{ steps.branch.outputs.name }}` (made from `main`).
@@ -170,10 +170,14 @@ jobs:
             workflows (.github/), or anything outside this website.
 
             Then:
-            1. Follow AGENTS.md exactly (copy pages rather than overwrite originals unless the request
-               explicitly says to, register new pages in the "My experiments" list in index.html,
-               no build tools, keep the explorer pieces, lorem ipsum body text).
-            2. Make the change. Do not edit anything under .github/. Never commit
+            1. Follow AGENTS.md exactly (Tailwind only, no build tools, every word in content/*.js
+               and never typed into the HTML, keep the 🎨 style picker line on every page).
+               For ANY change to words (headings, text, buttons, prices, menu, FAQs, form labels,
+               contact details), use the copy-changes skill: read
+               .claude/skills/copy-changes/SKILL.md and follow it.
+            2. Make the change. Do not edit anything under .github/. Before committing, run
+               `node .claude/skills/copy-changes/check-copy.mjs` and fix every problem it reports
+               (the workflow runs it again and will not push if it fails). Never commit
                `${{ env.REQUEST_FILE }}`, `${{ env.SUMMARY_FILE }}` or `${{ env.PR_FILE }}`.
             3. Commit with a short, plain-English message ending with a blank line and
                "Linear: ${{ matrix.issue }}". Do NOT push or switch branches; the workflow
@@ -185,13 +189,18 @@ jobs:
                Markdown. Do not add a Linear link; the workflow adds it.
             5. Write a summary for the requester to `${{ env.SUMMARY_FILE }}` (Markdown, plain,
                non-technical language; it is posted on the Linear issue):
-               - what you made or changed and the file name(s),
+               - what you made or changed and the file name(s); for wording changes, list them
+                 as "before → after",
                - the link(s) to preview it once deployed (about 2 minutes), built as
                  https://lj-hooker-city.github.io/prototypes/<path>, e.g.
-                 https://lj-hooker-city.github.io/prototypes/bootstrap/dark-navy.html
+                 https://lj-hooker-city.github.io/prototypes/services.html
                  (the home page is https://lj-hooker-city.github.io/prototypes/),
                - how to ask for tweaks: add a comment on this Linear issue, then move it back to Todo.
                If you could not build it, instead write the specific questions you need answered.
+
+      # Safety net: never push copy that would break the site.
+      - name: Check the copy files
+        run: node .claude/skills/copy-changes/check-copy.mjs
 
       - name: Push the branch
         id: push

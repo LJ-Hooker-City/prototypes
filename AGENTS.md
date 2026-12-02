@@ -1,32 +1,50 @@
-# Framework Explorer: instructions for AI coding agents
+# Keystone Inspections prototype: instructions for AI coding agents
 
-This project helps a **non-technical person** compare five CSS frameworks and explore designs by asking you for changes. Keep things simple and safe for them.
+This project is a **prototype property inspection website** for a pretend business,
+"Keystone Inspections". A **non-technical person** explores designs and wording by asking
+you for changes, directly or through Linear requests built in GitHub Actions. Keep things
+simple and safe for them.
 
 ## What's here
 
 ```
-index.html              Landing page (plain CSS, no framework). Links to each demo and lists "My experiments".
-bootstrap/index.html    Bootstrap 5.3 demo
-tailwind/index.html     Tailwind CSS 4 demo (browser build)
-bulma/index.html        Bulma 1.0 demo
-materialize/index.html  Materialize 1.0 demo
-foundation/index.html   Foundation 6.8 demo (needs jQuery)
-shared/style-picker.js  🎨 Style picker (fonts, colours, borders). Every demo loads it with one <script> line before </body>.
+index.html              Home: hero, stats, services, how it works, pricing, report teaser, testimonials, FAQ, call to action
+services.html           All services, add-ons table
+sample-report.html      Sample inspection report: summary, tabs of findings, ratings pop-up
+book.html               Booking form (demo only, sends nothing) and sidebar
+content/*.js            ALL the words on the site (one file per page, plus site.js for menu/footer/contact)
+shared/site.js          Adds the shared menu + footer, fills in the words, runs menu/tabs/pop-up/form
+shared/style-picker.js  🎨 Style picker (fonts, colours, borders). Every page loads it before </body>.
+.claude/skills/copy-changes/  Skill + checker for changing words (read SKILL.md before any copy change)
 ```
-
-Every demo page builds the **same pretend property inspection website** ("Keystone Inspections"), with the same sections in the same order: navbar, hero, services, pricing table, sample report (tabs, alerts, progress, modal), booking form, **Layout & Containers** showcase, buttons and badges, then a "Try this with your AI agent" prompt box. That makes side-by-side comparison fair.
 
 ## Rules
 
-1. **Never overwrite the original demo pages** (`*/index.html`) unless the user explicitly asks you to. For any new design, **make a copy** in the same framework folder with a short, descriptive name, for example `bootstrap/dark-navy.html` or `tailwind/luxury.html`.
-2. **Register every new page on the landing page.** Add an `<li>` inside `<ul id="experiment-list">` in `/index.html`. The link opens in a new tab:
-   ```html
-   <li><a href="bootstrap/dark-navy.html" target="_blank" rel="noopener">Bootstrap: dark navy</a> <span class="muted">(premium look with gold accents)</span></li>
-   ```
-3. **No build tools.** No npm, bundlers or installs. Everything loads from a CDN with a pinned version, and files open directly in the browser by double-clicking them. Keep using the same CDN links that are already in each page.
-4. **Use lorem ipsum for body text.** Short labels (brand name, menu items, headings, buttons, form labels) stay in property inspection terms, and paragraphs and descriptions are lorem ipsum. Follow this unless the user asks for real copy.
-5. **Keep the explorer pieces** on copied pages: the dark "You're viewing X" bar at the top with its `../index.html` back link, the prompt box at the bottom, and the `<script src="../shared/style-picker.js" data-framework="...">` line before `</body>` (the 🎨 button). Update the prompt box with ideas that fit the new design.
-6. **Use the framework's own components** (its cards, grid, modals and so on) rather than lots of custom CSS. The point is to show what each framework does. A small `<style>` block for tweaks is fine.
-7. **Explain in plain language.** When you finish, tell the user which file you made, how to open it (via "My experiments" on the home page), and what changed, without jargon. If they use a component name from the grey labels (such as "horizontal card" or "accordion"), that's the matching section of the page.
-8. **"Copy my choices" messages** come from the 🎨 picker (a list like "Main colour: #b8901c, Heading font: Playfair Display, Corner roundness: 16px"). Build that look into a new copy using the framework's own settings (CSS variables, theme colours) rather than piling on overrides. To teach the picker a new component, edit the matching framework section in `ADAPTERS` inside `shared/style-picker.js`.
-9. If they ask to compare frameworks, build the same design in each one as separate files so they can flip between tabs.
+1. **Tailwind CSS only.** Every page loads Tailwind 4's browser build from the pinned CDN link
+   already in each page. Don't add other CSS frameworks or component libraries.
+2. **No build tools.** No npm, bundlers or installs. Pages must open directly in the browser
+   by double-clicking them. (That's why the config files are `.js` and not `.json`: browsers
+   can't load JSON files from a double-clicked page.)
+3. **All copy comes from `content/`.** Never type words into the HTML. Put the text in
+   the matching `content/*.js` file and point at it with `data-copy="page.section.key"`
+   (see the top of `shared/site.js` for every marker). Follow
+   `.claude/skills/copy-changes/SKILL.md` for any wording change, and run
+   `node .claude/skills/copy-changes/check-copy.mjs` before you finish.
+4. **Shared menu and footer** live in `shared/site.js`, so change them in one place. Each page
+   has `<div data-site-header></div>` and `<div data-site-footer></div>` where they go.
+5. **Keep the 🎨 style picker** line on every page: `<script src="shared/style-picker.js"></script>`.
+   It re-tints Tailwind's palette, so use `sky-*` for the main/brand colour and `slate-*`
+   for text, backgrounds and borders, which lets the picker keep working.
+6. **"Copy my choices" messages** come from the 🎨 picker (a list like "Main colour: #b8901c,
+   Heading font: Playfair Display, Corner roundness: 16px"). Build that look into the site
+   with Tailwind's own theme settings (an `@theme` block in a `<style type="text/tailwindcss">`
+   in each page's head) rather than piling on overrides.
+7. **New pages**: copy an existing page, give it its own `content/<page>.js`, load it before
+   `shared/site.js`, and add it to `site.nav.links` in `content/site.js` if it belongs in the menu.
+8. **Alternative designs**: changes are normally made in place (every change goes through a
+   pull request with a preview, so nothing is lost). If someone asks to see an alternative
+   side by side, make a copy with a short descriptive name (e.g. `index-dark.html`) and say so.
+9. **It's a pretend business.** Keep the prototype banner, keep contact details obviously
+   fake, and don't use real company names, logos or people.
+10. **Explain in plain language.** When you finish, tell the person which page(s) changed,
+    how to see it, and what's different, without jargon.
