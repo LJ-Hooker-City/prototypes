@@ -46,7 +46,7 @@ jobs:
     outputs:
       issues: ${{ steps.claim.outputs.issues }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           ref: develop
           sparse-checkout: .github/scripts
@@ -78,7 +78,7 @@ jobs:
       SUMMARY_FILE: .claude-summary.md
       RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
     steps:
-      - uses: actions/checkout@v4
+      - uses: actions/checkout@v7
         with:
           ref: develop
           fetch-depth: 0
