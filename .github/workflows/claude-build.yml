@@ -31,20 +31,39 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
-  build:
-    # Only labelled issues (not PRs), and only people with write access to this
-    # public repo. Follow-up comments must mention @claude.
+  # Only people with write access may start a (paid) build. This asks GitHub for the
+  # actor's real repo permission, because the event's author_association shows private
+  # org members as CONTRIBUTOR. For a "labeled" event the actor is whoever added the
+  # label, so a maintainer can approve an outside request by labelling it.
+  gate:
     if: >-
       contains(github.event.issue.labels.*.name, 'claude-build') &&
       github.event.issue.pull_request == null &&
       (
         (github.event_name == 'issues' &&
-          (github.event.action == 'opened' || github.event.label.name == 'claude-build') &&
-          contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.issue.author_association)) ||
+          (github.event.action == 'opened' || github.event.label.name == 'claude-build')) ||
         (github.event_name == 'issue_comment' &&
-          contains(github.event.comment.body, '@claude') &&
-          contains(fromJSON('["OWNER","MEMBER","COLLABORATOR"]'), github.event.comment.author_association))
+          contains(github.event.comment.body, '@claude'))
       )
+    runs-on: ubuntu-latest
+    outputs:
+      allowed: ${{ steps.check.outputs.allowed }}
+    steps:
+      - id: check
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          ACTOR: ${{ github.actor }}
+        run: |
+          perm="$(gh api "repos/${{ github.repository }}/collaborators/$ACTOR/permission" --jq .permission 2>/dev/null || echo none)"
+          echo "$ACTOR has '$perm' permission."
+          case "$perm" in
+            admin|maintain|write) echo "allowed=true" >> "$GITHUB_OUTPUT" ;;
+            *) echo "allowed=false" >> "$GITHUB_OUTPUT"; echo "::notice::$ACTOR lacks write access, so no build." ;;
+          esac
+
+  build:
+    needs: gate
+    if: needs.gate.outputs.allowed == 'true'
     runs-on: ubuntu-latest
     timeout-minutes: 30
     env:
