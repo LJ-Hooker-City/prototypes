@@ -5,7 +5,8 @@ name: Claude builds a Linear request
 #    spec. Add the `claude-build` label and put it in Todo.
 # 2. Every 5 minutes this workflow asks Linear for such issues and claims each one
 #    (moves it to In Progress). Or start one right away: Actions → this workflow →
-#    Run workflow → enter the Linear issue ID (e.g. ENG-12).
+#    Run workflow → enter the Linear issue ID (e.g. ENG-12), or a title + description
+#    to create the Linear issue and build it in one go.
 # 3. Claude Code reads the issue (fetched by the workflow; Claude never sees the key),
 #    makes the change on `develop` following AGENTS.md, and the workflow pushes and
 #    deploys to GitHub Pages.
@@ -23,6 +24,12 @@ on:
     inputs:
       issue:
         description: "Linear issue ID to build now (e.g. ENG-12). Leave empty to pick up every labelled Todo issue."
+        required: false
+      new_title:
+        description: "Or create a new Linear request: its title"
+        required: false
+      new_description:
+        description: "…and its description (the spec)"
         required: false
 
 permissions:
@@ -48,6 +55,8 @@ jobs:
           LINEAR_API_KEY: ${{ secrets.LINEAR_API_KEY }}
           LINEAR_TEAM_KEY: ${{ vars.LINEAR_TEAM_KEY }}
           LINEAR_ISSUE: ${{ inputs.issue }}
+          NEW_TITLE: ${{ inputs.new_title }}
+          NEW_DESCRIPTION: ${{ inputs.new_description }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
         run: node .github/scripts/linear.mjs claim
 

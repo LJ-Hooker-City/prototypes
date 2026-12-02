@@ -8,7 +8,8 @@
 //   node linear.mjs finish   -> comments Claude's summary and moves the issue to review
 //
 // An issue is picked up when it has the label LINEAR_LABEL (default "claude-build") and
-// sits in a "Todo"-type state. Setting LINEAR_ISSUE (e.g. "ENG-12") builds just that one.
+// sits in a "Todo"-type state. Setting LINEAR_ISSUE (e.g. "ENG-12") builds just that one;
+// setting NEW_TITLE (+ NEW_DESCRIPTION) creates a labelled Linear issue and builds it.
 //
 // Env: LINEAR_API_KEY (secret), LINEAR_TEAM_KEY (optional repo variable, e.g. "ENG",
 // limits polling to one team), plus the values set by the workflow.
@@ -66,9 +67,38 @@ async function comment(issueId, body) {
 
 const ISSUE_FIELDS = `id identifier title url state { type name } team { id key }`;
 
+async function labelId() {
+  const { issueLabels } = await gql(
+    `query($name: String!) { issueLabels(filter: { name: { eqIgnoreCase: $name } }) { nodes { id } } }`,
+    { name: LABEL },
+  );
+  if (issueLabels.nodes[0]) return issueLabels.nodes[0].id;
+  const { issueLabelCreate } = await gql(
+    `mutation($input: IssueLabelCreateInput!) { issueLabelCreate(input: $input) { issueLabel { id } } }`,
+    { input: { name: LABEL, color: "#7c3aed", description: "Claude builds this request and pushes to develop" } },
+  );
+  return issueLabelCreate.issueLabel.id;
+}
+
+// Creates a labelled Linear issue (used when the workflow is run with a title).
+async function createIssue(title, description) {
+  const { teams } = await gql(`query { teams { nodes { id key } } }`);
+  const wanted = (env.LINEAR_TEAM_KEY || "").trim().toUpperCase();
+  const team = wanted ? teams.nodes.find((t) => t.key.toUpperCase() === wanted) : teams.nodes[0];
+  if (!team) throw new Error(`No Linear team found for key "${wanted}".`);
+  const { issueCreate } = await gql(
+    `mutation($input: IssueCreateInput!) { issueCreate(input: $input) { issue { ${ISSUE_FIELDS} } } }`,
+    { input: { teamId: team.id, title, description, labelIds: [await labelId()] } },
+  );
+  console.log(`Created ${issueCreate.issue.identifier} in Linear: ${issueCreate.issue.url}`);
+  return issueCreate.issue;
+}
+
 async function claim() {
   let issues;
-  if (env.LINEAR_ISSUE?.trim()) {
+  if (env.NEW_TITLE?.trim()) {
+    issues = [await createIssue(env.NEW_TITLE.trim(), env.NEW_DESCRIPTION ?? "")];
+  } else if (env.LINEAR_ISSUE?.trim()) {
     const { issue } = await gql(`query($id: String!) { issue(id: $id) { ${ISSUE_FIELDS} } }`, {
       id: env.LINEAR_ISSUE.trim(),
     });
