@@ -35,7 +35,7 @@ SITE.site = {
     phoneHref: "tel:1300000000",
     email: "hello@keystone-inspections.example",
     emailHref: "mailto:hello@keystone-inspections.example",
-    hours: "Monday to Saturday, 7am to 6pm",
+    hours: "Monday to Saturday, 9am to 5pm",
     area: "Sydney metro and the Central Coast"
   },
 
