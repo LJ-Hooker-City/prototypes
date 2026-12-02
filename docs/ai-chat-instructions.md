@@ -14,6 +14,15 @@ Requests for new designs live entirely in **Linear**. Write one yourself, or let
 
 If Claude needs more information, it comments with questions and leaves the issue in In Progress. Reply, then move it back to Todo.
 
+## From your phone
+
+Either way works. Nothing on your computer needs to be running.
+
+- **Claude app (easiest):** open the "Framework Explorer" project (see setup below) and describe what you want. Claude asks a few questions, then creates the Linear issue for you. The Linear connector works in the mobile app once you've connected it on claude.ai.
+- **Linear app:** create an issue in the **LJH** team, add the **`claude-build`** label and set it to **Todo**.
+
+You'll get Linear notifications as the issue moves to In Progress and then In Review, and you can open the link in Claude's comment.
+
 A developer can also start a build right away: GitHub → **Actions** → **Claude builds a Linear request** → **Run workflow** → enter the issue ID (for example `ENG-12`).
 
 ## One-time setup (a developer does this)
