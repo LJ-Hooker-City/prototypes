@@ -33,6 +33,11 @@
           <template data-copy-each="book.form.package.options"><option data-copy="."></option></template>
         </select>
       </label>
+      <fieldset class="sm:col-span-2"><legend class="text-sm font-medium mb-2" data-copy="book.form.mode.label"></legend>
+        <div class="flex flex-wrap gap-5">
+          <template data-copy-each="book.form.mode.options"><label class="flex items-center gap-2"><input type="radio" name="mode" required class="size-4 accent-sky-600"> <span data-copy="."></span></label></template>
+        </div>
+      </fieldset>
       <label class="block sm:col-span-2"><span class="text-sm font-medium" data-copy="book.form.address.label"></span><input required class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-sky-500" data-copy-attr="placeholder:book.form.address.placeholder"></label>
       <label class="block"><span class="text-sm font-medium" data-copy="book.form.date.label"></span><input type="date" class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-sky-500"></label>
       <label class="block"><span class="text-sm font-medium" data-copy="book.form.time.label"></span>

@@ -8,13 +8,13 @@ window.SITE = window.SITE || {};
 
 SITE.book = {
   meta: {
-    title: "Book an inspection · Keystone Inspections",
-    description: "Book a building and pest inspection online in two minutes."
+    title: "Book a demonstration · Keystone Inspections",
+    description: "Book a demonstration in person or on Zoom in two minutes."
   },
 
   header: {
     eyebrow: "Book online",
-    title: "Book an inspection",
+    title: "Book a demonstration",
     intro: "Tell us about the property and when suits you. We'll confirm your booking within one business hour."
   },
 
@@ -27,6 +27,10 @@ SITE.book = {
       label: "Inspection type",
       options: ["Building + pest ($545)", "Building only ($395)", "Pre-sale ($395)", "New build stage ($450)", "Timber pest only ($250)"]
     },
+    mode: {
+      label: "How would you like your demonstration?",
+      options: ["In person", "Zoom"]
+    },
     date: { label: "Preferred date" },
     time: {
       label: "Preferred time",
@@ -35,16 +39,16 @@ SITE.book = {
     addonsLabel: "Add-ons",
     addons: ["Pool safety check", "Drone roof inspection", "Asbestos screening"],
     notes: { label: "Anything we should know?", placeholder: "Access details, agent's name, areas you're worried about..." },
-    submit: "Request booking",
+    submit: "Book a demonstration",
     success: "Thanks! This is a prototype, so nothing was sent, but on the real site you'd get a confirmation email now."
   },
 
   sidebar: {
     nextTitle: "What happens next",
     next: [
-      "We confirm your time with you and the agent",
-      "Your inspector arrives on the day",
-      "Your report arrives by 7pm the same day"
+      "We confirm your demonstration time with you",
+      "In person: we meet you at the property. Zoom: we email you a link",
+      "We walk you through how an inspection works and answer your questions"
     ],
     contactTitle: "Prefer to talk?",
     contactText: "Call us and we'll book it over the phone."
