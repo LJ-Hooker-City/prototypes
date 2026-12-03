@@ -403,7 +403,7 @@
       if (t === 'borderWidth' || t === 'radius') v += 'px';
       return '- ' + (LABELS[t] || t) + ': ' + v;
     }) : ['- (no changes yet, this is the site’s default look)'];
-    var text = 'Style picker choices for the Keystone Inspections site:\n' + lines.join('\n') +
+    var text = 'Style picker choices for the PropCare Inspections site:\n' + lines.join('\n') +
       '\n\nPlease build these fonts, colours and borders into every page of the site, using Tailwind’s own theme settings where possible.';
     var done = function (msg) { btn.textContent = msg; setTimeout(function () { btn.textContent = '📋 Copy my choices'; }, 1600); };
     if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(text).then(function () { done('Copied!'); }, fallback);

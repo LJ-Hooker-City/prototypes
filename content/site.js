@@ -9,13 +9,13 @@ window.SITE = window.SITE || {};
 
 SITE.site = {
   brand: {
-    name: "Keystone",
+    name: "PropCare",
     nameHighlight: "Inspections",
     icon: "🏠"
   },
 
   prototypeBanner: {
-    text: "Prototype only. Keystone Inspections is a pretend business made for design testing.",
+    text: "Prototype only. PropCare Inspections is a pretend business made for design testing.",
     link: "Book an inspection"
   },
 
@@ -33,8 +33,8 @@ SITE.site = {
   contact: {
     phone: "1300 000 000",
     phoneHref: "tel:1300000000",
-    email: "hello@keystone-inspections.example",
-    emailHref: "mailto:hello@keystone-inspections.example",
+    email: "hello@propcare-inspections.example",
+    emailHref: "mailto:hello@propcare-inspections.example",
     hours: "Monday to Saturday, 7am to 6pm",
     area: "Sydney metro and the Central Coast"
   },
@@ -43,7 +43,7 @@ SITE.site = {
     about: "Licensed, insured inspectors who explain what they find in plain English, with a full report the same day.",
     linksTitle: "Explore",
     contactTitle: "Talk to us",
-    copyright: "© 2026 Keystone Inspections (a prototype). Not a real business.",
+    copyright: "© 2026 PropCare Inspections (a prototype). Not a real business.",
     builtWith: "Built with Tailwind CSS"
   }
 };
