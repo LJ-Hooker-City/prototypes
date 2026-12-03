@@ -25,7 +25,8 @@ SITE.site = {
       { label: "Home", href: "index.html" },
       { label: "Services", href: "services.html" },
       { label: "Sample report", href: "sample-report.html" },
-      { label: "Pricing", href: "index.html#pricing" }
+      { label: "Pricing", href: "index.html#pricing" },
+      { label: "Find us", href: "find-us.html" }
     ],
     button: { label: "Book an inspection", href: "book.html" }
   },

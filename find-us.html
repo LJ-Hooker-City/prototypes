@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- All words on this page come from content/site.js and content/find-us.js -->
+  <title data-copy="findUs.meta.title"></title>
+  <meta name="description" data-copy-attr="content:findUs.meta.description">
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.1.11"></script>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased">
+
+  <div data-site-header></div>
+
+  <!-- Page header -->
+  <header class="bg-gradient-to-br from-sky-100 via-white to-emerald-50 border-b border-slate-200">
+    <div class="max-w-6xl mx-auto px-4 py-16">
+      <h1 class="text-4xl sm:text-5xl font-extrabold tracking-tight" data-copy="findUs.header.title"></h1>
+      <p class="mt-4 text-lg text-slate-600 max-w-2xl" data-copy="findUs.header.intro"></p>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 py-16">
+
+    <!-- Map of the pretend office -->
+    <section>
+      <p class="flex items-center gap-2 text-lg font-semibold"><span class="text-sky-600">📍</span><span data-copy="findUs.map.address"></span></p>
+      <div class="mt-4 overflow-hidden bg-white rounded-2xl ring-1 ring-slate-200">
+        <iframe class="block w-full h-[28rem]" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen
+          data-copy-attr="src:findUs.map.mapSrc; title:findUs.map.mapTitle"></iframe>
+      </div>
+      <p class="mt-3 text-sm text-slate-500" data-copy="findUs.map.note"></p>
+    </section>
+  </main>
+
+  <div data-site-footer></div>
+
+  <script src="content/site.js"></script>
+  <script src="content/find-us.js"></script>
+  <script src="shared/site.js"></script>
+  <!-- 🎨 Style picker: change fonts, colours and borders (delete this line to remove) -->
+  <script src="shared/style-picker.js"></script>
+</body>
+</html>
