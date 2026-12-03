@@ -8,7 +8,7 @@ window.SITE = window.SITE || {};
 
 SITE.book = {
   meta: {
-    title: "Book an inspection · Keystone Inspections",
+    title: "Book an inspection · PropCare Inspections",
     description: "Book a building and pest inspection online in two minutes."
   },
 

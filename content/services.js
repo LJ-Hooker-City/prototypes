@@ -8,7 +8,7 @@ window.SITE = window.SITE || {};
 
 SITE.services = {
   meta: {
-    title: "Services · Keystone Inspections",
+    title: "Services · PropCare Inspections",
     description: "Pre-purchase, pre-sale, new build and pest inspections."
   },
 

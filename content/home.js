@@ -10,7 +10,7 @@ window.SITE = window.SITE || {};
 
 SITE.home = {
   meta: {
-    title: "Keystone Inspections · Building and pest inspections",
+    title: "PropCare Inspections · Building and pest inspections",
     description: "Independent pre-purchase building and pest inspections with same-day reports."
   },
 
@@ -101,7 +101,7 @@ SITE.home = {
     title: "What our clients say",
     items: [
       { quote: "They found a leaking shower the agent never mentioned. We negotiated $8,000 off the price.", name: "Priya S.", role: "First home buyer", initials: "PS" },
-      { quote: "Clear, fast and they actually picked up the phone. I send all my buyers to Keystone now.", name: "Daniel M.", role: "Buyer's agent", initials: "DM" }
+      { quote: "Clear, fast and they actually picked up the phone. I send all my buyers to PropCare Inspections now.", name: "Daniel M.", role: "Buyer's agent", initials: "DM" }
     ]
   },
 

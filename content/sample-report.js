@@ -10,8 +10,8 @@ window.SITE = window.SITE || {};
 
 SITE.report = {
   meta: {
-    title: "Sample report · Keystone Inspections",
-    description: "See what a Keystone building and pest inspection report looks like."
+    title: "Sample report · PropCare Inspections",
+    description: "See what a PropCare Inspections building and pest inspection report looks like."
   },
 
   header: {
