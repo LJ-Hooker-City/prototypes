@@ -19,7 +19,8 @@ SITE.home = {
     title: "Know exactly what you're buying",
     titleHighlight: "before you sign",
     intro: "Independent building and pest inspections from licensed inspectors. We check the whole property, explain it on the spot and send a clear, photo-filled report the same day.",
-    primaryButton: "Book an inspection",
+    primaryButton: "Book a demonstration",
+    primaryButtonNote: "Choose a demonstration in person or on Zoom.",
     secondaryButton: "See a sample report",
     checklistTitle: "Every inspection includes",
     checklist: [
@@ -118,6 +119,6 @@ SITE.home = {
   cta: {
     title: "Ready to book?",
     text: "Most inspections can be done within 48 hours.",
-    button: "Book an inspection"
+    button: "Book a demonstration"
   }
 };

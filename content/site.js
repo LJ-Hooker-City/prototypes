@@ -16,7 +16,7 @@ SITE.site = {
 
   prototypeBanner: {
     text: "Prototype only. Keystone Inspections is a pretend business made for design testing.",
-    link: "Book an inspection"
+    link: "Book a demonstration"
   },
 
   nav: {
@@ -27,7 +27,7 @@ SITE.site = {
       { label: "Sample report", href: "sample-report.html" },
       { label: "Pricing", href: "index.html#pricing" }
     ],
-    button: { label: "Book an inspection", href: "book.html" }
+    button: { label: "Book a demonstration", href: "book.html" }
   },
 
   contact: {
