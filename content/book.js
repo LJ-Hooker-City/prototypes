@@ -27,7 +27,7 @@ SITE.book = {
       label: "Inspection type",
       options: ["Building + pest ($545)", "Building only ($395)", "Pre-sale ($395)", "New build stage ($450)", "Timber pest only ($250)"]
     },
-    date: { label: "Preferred date" },
+    date: { label: "Preferred date", weekendMessage: "We inspect Monday to Friday only. Please pick a weekday." },
     time: {
       label: "Preferred time",
       options: ["Morning (7am to 11am)", "Midday (11am to 2pm)", "Afternoon (2pm to 6pm)"]

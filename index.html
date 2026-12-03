@@ -34,7 +34,7 @@
         </select>
       </label>
       <label class="block sm:col-span-2"><span class="text-sm font-medium" data-copy="book.form.address.label"></span><input required class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-sky-500" data-copy-attr="placeholder:book.form.address.placeholder"></label>
-      <label class="block"><span class="text-sm font-medium" data-copy="book.form.date.label"></span><input type="date" class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-sky-500"></label>
+      <label class="block"><span class="text-sm font-medium" data-copy="book.form.date.label"></span><input type="date" data-weekdays-only data-copy-attr="data-weekend-message:book.form.date.weekendMessage" class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-sky-500"></label>
       <label class="block"><span class="text-sm font-medium" data-copy="book.form.time.label"></span>
         <select class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 bg-white focus:outline-none focus:ring-2 focus:ring-sky-500">
           <template data-copy-each="book.form.time.options"><option data-copy="."></option></template>
