@@ -3,10 +3,12 @@ name: Claude builds a Linear request
 # How it works
 # 1. The request lives entirely in Linear: an issue whose title + description is the
 #    spec. Add the `claude-build` label and put it in Todo.
-# 2. Every 5 minutes this workflow asks Linear for such issues and claims each one
-#    (moves it to In Progress). Or start one right away: Actions → this workflow →
-#    Run workflow → enter the Linear issue ID (e.g. ENG-12), or a title + description
-#    to create the Linear issue and build it in one go.
+# 2. The always-running watcher (claude-watch.yml) checks Linear every 30 seconds and
+#    starts this workflow when such an issue is waiting; this workflow then claims each
+#    one (moves it to In Progress). The 5-minute schedule below is only a backup, since
+#    GitHub often delays or skips timed runs. Or start one right away: Actions → this
+#    workflow → Run workflow → enter the Linear issue ID (e.g. ENG-12), or a title +
+#    description to create the Linear issue and build it in one go.
 # 3. The workflow creates a fresh branch off `main` named after the issue
 #    (e.g. `claude/eng-12`). Claude Code reads the issue (fetched by the workflow;
 #    Claude never sees the key) and makes the change there following AGENTS.md.
@@ -25,7 +27,8 @@ name: Claude builds a Linear request
 # Setup: secrets ANTHROPIC_API_KEY, LINEAR_API_KEY and NEW_RELIC_API_KEY (an ingest
 # license key; every Claude tool call is logged to New Relic); optional variables
 # LINEAR_TEAM_KEY and NEW_RELIC_OTLP_ENDPOINT (only needed for EU accounts).
-# Note: scheduled runs only happen from the DEFAULT branch (main).
+# Note: scheduled runs only happen from the DEFAULT branch (main), and the watcher
+# starts this workflow on main too.
 
 on:
   schedule:

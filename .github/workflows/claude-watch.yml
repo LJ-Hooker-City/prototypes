@@ -1,0 +1,84 @@
+name: Watch Linear for build requests
+
+# Starts the Claude build as soon as a Linear request is ready, instead of relying on
+# GitHub's timed (cron) runs, which GitHub often delays by hours or skips.
+#
+# How it works
+# - One copy of this workflow is always running. Every 30 seconds it asks Linear for
+#   issues with the `claude-build` label in Todo, and when it finds any it starts
+#   "Claude builds a Linear request" (claude-build.yml), which claims and builds them.
+# - A GitHub job can run for at most 6 hours, so after about 5h40m the watcher starts
+#   a fresh copy of itself and stops.
+# - Backup: once an hour GitHub starts this workflow on a timer. If a watcher is
+#   already running, that run ends straight away; if not (say the chain broke), it
+#   becomes the new watcher.
+# - The repo is public, so these Actions minutes are free.
+#
+# Start it: Actions → this workflow → Run workflow (only needed once; the hourly
+# backup also starts it).
+# Stop it: Actions → this workflow → ⋯ → Disable workflow, then cancel the running
+# copy. (Only cancelling doesn't stop it: the hourly backup starts a new one.)
+#
+# Uses the same LINEAR_API_KEY secret and optional LINEAR_TEAM_KEY variable as
+# claude-build.yml.
+
+on:
+  workflow_dispatch:
+  schedule:
+    - cron: "17 * * * *"
+
+permissions:
+  contents: read
+  actions: write   # start the build workflow and the next watcher
+
+jobs:
+  # Timed backup runs only: is a watcher already running?
+  check:
+    runs-on: ubuntu-latest
+    outputs:
+      others: ${{ steps.check.outputs.others }}
+    steps:
+      - id: check
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          GH_REPO: ${{ github.repository }}
+        run: |
+          others=0
+          if [ "${{ github.event_name }}" = "schedule" ]; then
+            others="$(gh run list --workflow claude-watch.yml --limit 20 --json databaseId,status \
+              --jq '[.[] | select(.databaseId != ${{ github.run_id }} and .status != "completed")] | length')"
+          fi
+          echo "Other watchers running or queued: $others"
+          echo "others=$others" >> "$GITHUB_OUTPUT"
+
+  watch:
+    needs: check
+    if: needs.check.outputs.others == '0'
+    runs-on: ubuntu-latest
+    timeout-minutes: 355
+    # Never two watchers at once; a successor waits for the old one to finish.
+    concurrency:
+      group: claude-watch
+      cancel-in-progress: false
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          sparse-checkout: .github/scripts
+
+      - name: Watch Linear
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          LINEAR_API_KEY: ${{ secrets.LINEAR_API_KEY }}
+          LINEAR_TEAM_KEY: ${{ vars.LINEAR_TEAM_KEY }}
+          BUILD_WORKFLOW: claude-build.yml
+          BUILD_REF: main
+          POLL_SECONDS: "30"
+          WATCH_MINUTES: "340"
+        run: node .github/scripts/linear.mjs watch
+
+      # Only after a full, successful watch: a cancelled or broken run doesn't restart
+      # itself (the hourly backup takes over).
+      - name: Start the next watcher
+        env:
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+        run: gh workflow run claude-watch.yml --ref "$GITHUB_REF_NAME"

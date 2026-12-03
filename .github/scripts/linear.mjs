@@ -6,6 +6,9 @@
 //   node linear.mjs context  -> writes the issue (title, description, comments) to
 //                               REQUEST_FILE for Claude to read, outputs issue_id/url/title
 //   node linear.mjs finish   -> comments Claude's summary and moves the issue to review
+//   node linear.mjs watch    -> keeps checking Linear (every POLL_SECONDS, default 30) for
+//                               WATCH_MINUTES (default 340) and starts the build workflow
+//                               whenever an issue is waiting (used by claude-watch.yml)
 //
 // An issue is picked up when it has the label LINEAR_LABEL (default "claude-build") and
 // sits in a "Todo"-type state. Setting LINEAR_ISSUE (e.g. "ENG-12") builds just that one;
@@ -15,6 +18,7 @@
 // limits polling to one team), plus the values set by the workflow.
 
 import { appendFileSync, readFileSync, writeFileSync, existsSync } from "node:fs";
+import { execFileSync } from "node:child_process";
 
 const env = process.env;
 const API = "https://api.linear.app/graphql";
@@ -94,6 +98,20 @@ async function createIssue(title, description) {
   return issueCreate.issue;
 }
 
+// Labelled issues sitting in a Todo-type state, i.e. waiting to be built.
+async function waitingIssues() {
+  const filter = {
+    labels: { name: { eqIgnoreCase: LABEL } },
+    state: { type: { eq: "unstarted" } },
+    ...(env.LINEAR_TEAM_KEY?.trim() && { team: { key: { eq: env.LINEAR_TEAM_KEY.trim().toUpperCase() } } }),
+  };
+  const data = await gql(
+    `query($filter: IssueFilter) { issues(filter: $filter, first: 10) { nodes { ${ISSUE_FIELDS} } } }`,
+    { filter },
+  );
+  return data.issues.nodes;
+}
+
 async function claim() {
   let issues;
   if (env.NEW_TITLE?.trim()) {
@@ -104,16 +122,7 @@ async function claim() {
     });
     issues = [issue];
   } else {
-    const filter = {
-      labels: { name: { eqIgnoreCase: LABEL } },
-      state: { type: { eq: "unstarted" } },
-      ...(env.LINEAR_TEAM_KEY?.trim() && { team: { key: { eq: env.LINEAR_TEAM_KEY.trim().toUpperCase() } } }),
-    };
-    const data = await gql(
-      `query($filter: IssueFilter) { issues(filter: $filter, first: 10) { nodes { ${ISSUE_FIELDS} } } }`,
-      { filter },
-    );
-    issues = data.issues.nodes;
+    issues = await waitingIssues();
   }
 
   for (const issue of issues) {
@@ -190,11 +199,41 @@ async function finish() {
   }
 }
 
+// Polls Linear and starts the build workflow (which claims the issues) when any are
+// waiting. After starting a build it waits COOLDOWN_SECONDS so the build has time to
+// claim them; if it starts a spare build anyway, that run finds nothing and ends.
+async function watch() {
+  const seconds = (name, fallback) => Number(env[name] || fallback) * 1000;
+  const pollMs = seconds("POLL_SECONDS", 30);
+  const cooldownMs = seconds("COOLDOWN_SECONDS", 120);
+  const stopAt = Date.now() + seconds("WATCH_MINUTES", 340) * 60;
+  const workflow = env.BUILD_WORKFLOW || "claude-build.yml";
+  const ref = env.BUILD_REF || "main";
+  console.log(`Watching Linear for "${LABEL}" issues in Todo until ${new Date(stopAt).toISOString()}.`);
+
+  while (Date.now() < stopAt) {
+    let waitMs = pollMs;
+    try {
+      const issues = await waitingIssues();
+      if (issues.length) {
+        console.log(`${new Date().toISOString()} Waiting: ${issues.map((i) => i.identifier).join(", ")}. Starting ${workflow}.`);
+        execFileSync("gh", ["workflow", "run", workflow, "--ref", ref], { stdio: "inherit" });
+        waitMs = cooldownMs;
+      }
+    } catch (err) {
+      // A hiccup (Linear or GitHub briefly down) shouldn't stop the watcher.
+      console.log(`::warning::${err.message}`);
+    }
+    await new Promise((r) => setTimeout(r, Math.max(0, Math.min(waitMs, stopAt - Date.now()))));
+  }
+  console.log("Watch period over; the workflow starts a fresh watcher.");
+}
+
 const cmd = process.argv[2];
 if (!env.LINEAR_API_KEY) {
   console.log("::error::LINEAR_API_KEY secret is not set.");
   process.exit(1);
 }
-const commands = { claim, context, finish };
-if (!commands[cmd]) throw new Error(`Unknown command "${cmd}" (use claim, context or finish).`);
+const commands = { claim, context, finish, watch };
+if (!commands[cmd]) throw new Error(`Unknown command "${cmd}" (use claim, context, finish or watch).`);
 await commands[cmd]();
