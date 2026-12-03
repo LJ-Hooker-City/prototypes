@@ -10,6 +10,8 @@
 // An issue is picked up when it has the label LINEAR_LABEL (default "claude-build") and
 // sits in a "Todo"-type state. Setting LINEAR_ISSUE (e.g. "ENG-12") builds just that one;
 // setting NEW_TITLE (+ NEW_DESCRIPTION) creates a labelled Linear issue and builds it.
+// With ONLY_IF_READY=true (webhook starts), LINEAR_ISSUE is built only if it still has
+// the label and sits in a Todo-type state.
 //
 // Env: LINEAR_API_KEY (secret), LINEAR_TEAM_KEY (optional repo variable, e.g. "ENG",
 // limits polling to one team), plus the values set by the workflow.
@@ -99,10 +101,20 @@ async function claim() {
   if (env.NEW_TITLE?.trim()) {
     issues = [await createIssue(env.NEW_TITLE.trim(), env.NEW_DESCRIPTION ?? "")];
   } else if (env.LINEAR_ISSUE?.trim()) {
-    const { issue } = await gql(`query($id: String!) { issue(id: $id) { ${ISSUE_FIELDS} } }`, {
-      id: env.LINEAR_ISSUE.trim(),
-    });
-    issues = [issue];
+    const { issue } = await gql(
+      `query($id: String!) { issue(id: $id) { ${ISSUE_FIELDS} labels { nodes { name } } } }`,
+      { id: env.LINEAR_ISSUE.trim() },
+    );
+    const ready =
+      issue.state.type === "unstarted" &&
+      issue.labels.nodes.some((l) => l.name.toLowerCase() === LABEL.toLowerCase());
+    if (env.ONLY_IF_READY === "true" && !ready) {
+      // A repeat webhook, or an issue that was already claimed: nothing to do.
+      console.log(`Skipping ${issue.identifier}: it is "${issue.state.name}" or lacks the "${LABEL}" label.`);
+      issues = [];
+    } else {
+      issues = [issue];
+    }
   } else {
     const filter = {
       labels: { name: { eqIgnoreCase: LABEL } },

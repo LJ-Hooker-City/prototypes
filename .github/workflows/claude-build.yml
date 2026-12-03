@@ -3,8 +3,10 @@ name: Claude builds a Linear request
 # How it works
 # 1. The request lives entirely in Linear: an issue whose title + description is the
 #    spec. Add the `claude-build` label and put it in Todo.
-# 2. Every 5 minutes this workflow asks Linear for such issues and claims each one
-#    (moves it to In Progress). Or start one right away: Actions → this workflow →
+# 2. Linear tells the relay in .github/relay/ straight away, and the relay starts this
+#    workflow for that issue. As a backup, every 5 minutes (when GitHub gets round to
+#    it) the workflow also asks Linear for such issues. Each one is claimed (moved to
+#    In Progress) so it is only built once. Or start one by hand: Actions → this workflow →
 #    Run workflow → enter the Linear issue ID (e.g. ENG-12), or a title + description
 #    to create the Linear issue and build it in one go.
 # 3. The workflow creates a fresh branch off `main` named after the issue
@@ -28,6 +30,13 @@ name: Claude builds a Linear request
 # Note: scheduled runs only happen from the DEFAULT branch (main).
 
 on:
+  # Instant start: a Linear webhook goes to the relay in .github/relay/ (see its
+  # README.md), which sends this event with the issue ID as soon as an issue is
+  # labelled `claude-build` or moved to Todo.
+  repository_dispatch:
+    types: [linear-issue]
+  # Backup: GitHub runs timed workflows "best effort" and often delays or skips them,
+  # so this only catches anything the instant start missed.
   schedule:
     - cron: "*/5 * * * *"
   workflow_dispatch:
@@ -64,7 +73,10 @@ jobs:
         env:
           LINEAR_API_KEY: ${{ secrets.LINEAR_API_KEY }}
           LINEAR_TEAM_KEY: ${{ vars.LINEAR_TEAM_KEY }}
-          LINEAR_ISSUE: ${{ inputs.issue }}
+          LINEAR_ISSUE: ${{ inputs.issue || github.event.client_payload.issue }}
+          # Webhook starts can arrive more than once for one issue: only build it if it
+          # is still labelled and in Todo (a manual run builds the issue whatever its state).
+          ONLY_IF_READY: ${{ github.event_name == 'repository_dispatch' }}
           NEW_TITLE: ${{ inputs.new_title }}
           NEW_DESCRIPTION: ${{ inputs.new_description }}
           RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
