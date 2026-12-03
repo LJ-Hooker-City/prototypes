@@ -136,6 +136,10 @@ jobs:
           # Repo secret: Settings → Secrets and variables → Actions → ANTHROPIC_API_KEY
           anthropic_api_key: ${{ secrets.ANTHROPIC_API_KEY }}
           github_token: ${{ secrets.GITHUB_TOKEN }}
+          # The watcher (claude-watch.yml) starts this workflow with GITHUB_TOKEN, so the
+          # run's actor is the github-actions bot. The action refuses bot actors unless
+          # they're listed here.
+          allowed_bots: "github-actions"
           # Send Claude Code's own telemetry to New Relic over OpenTelemetry (OTLP).
           # Every tool call is a `claude_code.tool_result` log event (tool name, success,
           # duration, and with OTEL_LOG_TOOL_DETAILS the command / file path / arguments).
