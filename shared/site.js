@@ -174,6 +174,20 @@
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') modal.classList.add('hidden'); });
   });
 
+  /* ---------- Weekdays only: a date box with data-weekdays-only refuses Saturdays and Sundays.
+     The message shown comes from its data-weekend-message (set from content/). ---------- */
+  document.querySelectorAll('input[type="date"][data-weekdays-only]').forEach(function (input) {
+    function check() {
+      var day = input.value ? new Date(input.value + 'T00:00:00').getDay() : -1;
+      var weekend = day === 0 || day === 6;
+      input.setCustomValidity(weekend ? input.getAttribute('data-weekend-message') || ' ' : '');
+      input.classList.toggle('border-rose-500', weekend);
+      if (weekend) input.reportValidity();
+    }
+    input.addEventListener('change', check);
+    input.addEventListener('input', check);
+  });
+
   /* ---------- Demo form: shows the thank-you message, sends nothing ---------- */
   document.querySelectorAll('form[data-demo-form]').forEach(function (form) {
     form.addEventListener('submit', function (e) {
