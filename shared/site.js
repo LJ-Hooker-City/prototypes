@@ -34,15 +34,15 @@
       '</div>' +
     '</div>' +
     '<nav class="bg-white/80 backdrop-blur border-b border-slate-200 sticky top-0 z-40">' +
-      '<div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">' +
-        '<a href="index.html" class="font-bold text-lg tracking-tight"><span data-copy="site.brand.icon"></span> <span data-copy="site.brand.name"></span> <span class="text-sky-600" data-copy="site.brand.nameHighlight"></span></a>' +
-        '<button type="button" data-menu-button class="md:hidden p-2 rounded-lg hover:bg-slate-100" data-copy-attr="aria-label:site.nav.openMenu">☰</button>' +
-        '<div class="hidden md:flex items-center gap-8 text-sm font-medium">' +
+      '<div class="max-w-6xl mx-auto px-4 h-20 md:h-24 flex items-center justify-between gap-4">' +
+        '<a href="index.html" class="font-bold text-xl md:text-2xl lg:text-3xl tracking-tight whitespace-nowrap"><span data-copy="site.brand.icon"></span> <span data-copy="site.brand.name"></span> <span class="text-sky-600" data-copy="site.brand.nameHighlight"></span></a>' +
+        '<button type="button" data-menu-button class="md:hidden p-3 text-2xl leading-none rounded-lg hover:bg-slate-100" data-copy-attr="aria-label:site.nav.openMenu">☰</button>' +
+        '<div class="hidden md:flex items-center gap-6 lg:gap-10 text-base lg:text-xl font-medium whitespace-nowrap">' +
           '<template data-copy-each="site.nav.links"><a class="hover:text-sky-600" data-nav-link data-copy=".label" data-copy-attr="href:.href"></a></template>' +
-          '<a class="bg-sky-600 text-white px-4 py-2 rounded-full hover:bg-sky-700 transition" data-copy="site.nav.button.label" data-copy-attr="href:site.nav.button.href"></a>' +
+          '<a class="bg-sky-600 text-white px-5 py-2.5 lg:px-6 lg:py-3 rounded-full hover:bg-sky-700 transition" data-copy="site.nav.button.label" data-copy-attr="href:site.nav.button.href"></a>' +
         '</div>' +
       '</div>' +
-      '<div id="mobileMenu" class="hidden md:hidden border-t border-slate-200 px-4 py-3 space-y-2 text-sm font-medium bg-white">' +
+      '<div id="mobileMenu" class="hidden md:hidden border-t border-slate-200 px-4 py-4 space-y-3 text-lg font-medium bg-white">' +
         '<template data-copy-each="site.nav.links"><a class="block" data-copy=".label" data-copy-attr="href:.href"></a></template>' +
         '<a class="block text-sky-700" data-copy="site.nav.button.label" data-copy-attr="href:site.nav.button.href"></a>' +
       '</div>' +
