@@ -19,7 +19,7 @@ SITE.book = {
   },
 
   form: {
-    name: { label: "Full name", placeholder: "Alex Citizen" },
+    name: { label: "Full name", placeholder: "John Doe" },
     email: { label: "Email", placeholder: "alex@example.com" },
     phone: { label: "Mobile", placeholder: "0400 000 000" },
     address: { label: "Property address", placeholder: "12 Example Street, Sampleton NSW" },
