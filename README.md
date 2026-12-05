@@ -16,19 +16,27 @@ New to this? Follow the step-by-step **[setup guide for Windows](docs/setup.md)*
 
 ## Changing the words
 
-Every word on the site lives in the **`content`** folder, one file per page:
+Every word on the site lives in the **`content`** folder, one Markdown (`.md`) file per page:
 
 | File | Page |
 |---|---|
-| `content/site.js` | Every page: brand name, top menu, footer, phone and email |
-| `content/home.js` | Home page |
-| `content/services.js` | Services page |
-| `content/sample-report.js` | Sample report page |
-| `content/book.js` | Booking page |
+| `content/site.md` | Every page: brand name, top menu, footer, phone and email |
+| `content/home.md` | Home page |
+| `content/services.md` | Services page |
+| `content/sample-report.md` | Sample report page |
+| `content/book.md` | Booking page |
 
 Just ask your AI agent in plain English, for example *"change the hero heading to 'Buy with confidence'"* or *"add a FAQ about how much it costs"*. It knows to edit these files.
 
-Brave enough to edit one yourself? Open the file in a text editor, change only the words between the "quotes", save, and refresh the page. If something looks broken, undo your change (or ask your AI to fix it).
+Brave enough to edit one yourself? Open the file in a text editor and change the words after `title: ` (or after `- `), keeping the names before the colon and the `#` headings as they are. Save, then run this in the project folder to put the new words into the pages:
+
+```
+node build.mjs
+```
+
+Refresh the page to see it. If the build reports a problem, it says which file and line to look at (or ask your AI to fix it).
+
+The pages themselves (`index.html` and friends) are built from the layouts in **`templates`**, so don't edit them directly: your change would be replaced on the next build.
 
 ## Tips for talking to your AI
 

@@ -1,34 +1,55 @@
 <!doctype html>
+<!-- Built by build.mjs from templates/index.html and the words in content/*.md. Don't edit this file: edit those, then run  node build.mjs -->
 <html lang="en-AU">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <!-- All words on this page come from content/site.js and content/home.js -->
-  <title data-copy="home.meta.title"></title>
-  <meta name="description" data-copy-attr="content:home.meta.description">
+  <title>PropCare Inspections · Building and pest inspections</title>
+  <meta name="description" content="Independent pre-purchase building and pest inspections with same-day reports.">
   <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.1.11"></script>
 </head>
 <body class="bg-slate-50 text-slate-800 antialiased">
 
-  <div data-site-header></div>
+  <!-- Shared top menu: build.mjs puts this on every page where it has <div data-site-header></div> -->
+<div class="bg-slate-900 text-slate-200 text-sm">
+  <div class="max-w-6xl mx-auto px-4 py-2 flex flex-wrap justify-between gap-2">
+    <span>Prototype only. PropCare Inspections is a pretend business made for design testing.</span>
+    <a href="book.html" class="underline hover:text-white">Book a demonstration</a>
+  </div>
+</div>
+<nav class="bg-white/80 backdrop-blur border-b border-slate-200 sticky top-0 z-40">
+  <div class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between">
+    <a href="index.html" class="font-bold text-lg tracking-tight"><span>🏠</span> <span>PropCare</span> <span class="text-sky-600">Inspections</span></a>
+    <button type="button" data-menu-button class="md:hidden p-2 rounded-lg hover:bg-slate-100" aria-label="Open menu">☰</button>
+    <div class="hidden md:flex items-center gap-8 text-sm font-medium">
+      <a class="hover:text-sky-600 text-sky-600" href="index.html">Home</a><a class="hover:text-sky-600" href="services.html">Services</a><a class="hover:text-sky-600" href="sample-report.html">Sample report</a><a class="hover:text-sky-600" href="index.html#pricing">Pricing</a>
+      <a class="bg-sky-600 text-white px-4 py-2 rounded-full hover:bg-sky-700 transition" href="book.html">Book a demonstration</a>
+    </div>
+  </div>
+  <div id="mobileMenu" class="hidden md:hidden border-t border-slate-200 px-4 py-3 space-y-2 text-sm font-medium bg-white">
+    <a class="block" href="index.html">Home</a><a class="block" href="services.html">Services</a><a class="block" href="sample-report.html">Sample report</a><a class="block" href="index.html#pricing">Pricing</a>
+    <a class="block text-sky-700" href="book.html">Book a demonstration</a>
+  </div>
+</nav>
+
 
   <!-- Hero -->
   <header class="bg-gradient-to-br from-sky-100 via-white to-emerald-50 border-b border-slate-200">
     <div class="max-w-6xl mx-auto px-4 py-20 grid lg:grid-cols-12 gap-10 items-center">
       <div class="lg:col-span-7">
-        <span class="text-xs font-semibold uppercase tracking-widest text-sky-700" data-copy="home.hero.eyebrow"></span>
-        <h1 class="mt-2 text-4xl sm:text-6xl font-extrabold tracking-tight"><span data-copy="home.hero.title"></span> <span class="text-sky-600" data-copy="home.hero.titleHighlight"></span></h1>
-        <p class="mt-6 text-lg text-slate-600 max-w-2xl" data-copy="home.hero.intro"></p>
+        <span class="text-xs font-semibold uppercase tracking-widest text-sky-700">Same-day reports</span>
+        <h1 class="mt-2 text-4xl sm:text-6xl font-extrabold tracking-tight"><span>Know exactly what you're buying</span> <span class="text-sky-600">before you sign</span></h1>
+        <p class="mt-6 text-lg text-slate-600 max-w-2xl">Independent building and pest inspections from licensed inspectors. We check the whole property, explain it on the spot and send a clear, photo-filled report the same day.</p>
         <div class="mt-8 flex flex-wrap gap-3">
-          <a href="book.html" class="bg-sky-600 text-white font-semibold px-6 py-3 rounded-full hover:bg-sky-700 transition" data-copy="home.hero.primaryButton"></a>
-          <a href="sample-report.html" class="bg-white ring-1 ring-slate-300 font-semibold px-6 py-3 rounded-full hover:ring-sky-500 transition" data-copy="home.hero.secondaryButton"></a>
+          <a href="book.html" class="bg-sky-600 text-white font-semibold px-6 py-3 rounded-full hover:bg-sky-700 transition">Book a demonstration</a>
+          <a href="sample-report.html" class="bg-white ring-1 ring-slate-300 font-semibold px-6 py-3 rounded-full hover:ring-sky-500 transition">See a sample report</a>
         </div>
-        <p class="mt-3 text-sm text-slate-500" data-copy="home.hero.buttonNote"></p>
+        <p class="mt-3 text-sm text-slate-500">Choose a demonstration in person or on Zoom.</p>
       </div>
       <div class="lg:col-span-5 bg-white rounded-2xl ring-1 ring-slate-200 shadow-sm p-6">
-        <p class="font-semibold" data-copy="home.hero.checklistTitle"></p>
+        <p class="font-semibold">Every inspection includes</p>
         <ul class="mt-4 space-y-3">
-          <template data-copy-each="home.hero.checklist"><li class="flex gap-3"><span class="text-emerald-600">✓</span><span data-copy="."></span></li></template>
+          <li class="flex gap-3"><span class="text-emerald-600">✓</span><span>Roof space, sub-floor and every room</span></li><li class="flex gap-3"><span class="text-emerald-600">✓</span><span>Termite and timber pest check</span></li><li class="flex gap-3"><span class="text-emerald-600">✓</span><span>Photos of every issue we find</span></li><li class="flex gap-3"><span class="text-emerald-600">✓</span><span>A call to walk you through the report</span></li>
         </ul>
       </div>
     </div>
@@ -38,119 +59,232 @@
 
     <!-- Stats -->
     <section class="grid grid-cols-2 md:grid-cols-4 gap-4">
-      <template data-copy-each="home.stats">
-        <div class="bg-white rounded-2xl ring-1 ring-slate-200 p-6 text-center"><div class="text-3xl font-extrabold text-sky-700" data-copy=".value"></div><p class="mt-1 text-sm text-slate-500" data-copy=".label"></p></div>
-      </template>
+      
+        <div class="bg-white rounded-2xl ring-1 ring-slate-200 p-6 text-center"><div class="text-3xl font-extrabold text-sky-700">2,400+</div><p class="mt-1 text-sm text-slate-500">Homes inspected</p></div>
+      
+        <div class="bg-white rounded-2xl ring-1 ring-slate-200 p-6 text-center"><div class="text-3xl font-extrabold text-sky-700">24h</div><p class="mt-1 text-sm text-slate-500">Report turnaround</p></div>
+      
+        <div class="bg-white rounded-2xl ring-1 ring-slate-200 p-6 text-center"><div class="text-3xl font-extrabold text-sky-700">4.9★</div><p class="mt-1 text-sm text-slate-500">Average review</p></div>
+      
+        <div class="bg-white rounded-2xl ring-1 ring-slate-200 p-6 text-center"><div class="text-3xl font-extrabold text-sky-700">$20m</div><p class="mt-1 text-sm text-slate-500">Insurance cover</p></div>
+      
     </section>
 
     <!-- Services -->
     <section>
-      <h2 class="text-3xl font-bold tracking-tight" data-copy="home.services.title"></h2>
-      <p class="mt-2 text-slate-600 max-w-2xl" data-copy="home.services.intro"></p>
+      <h2 class="text-3xl font-bold tracking-tight">What we inspect</h2>
+      <p class="mt-2 text-slate-600 max-w-2xl">Whether you're buying, selling or building, we'll tell you what's sound, what needs watching and what needs fixing.</p>
       <div class="mt-8 grid md:grid-cols-3 gap-6">
-        <template data-copy-each="home.services.items">
+        
           <article class="bg-white rounded-2xl ring-1 ring-slate-200 p-6 flex flex-col">
-            <div class="text-4xl" data-copy=".icon"></div>
-            <h3 class="mt-4 text-xl font-semibold" data-copy=".title"></h3>
-            <p class="mt-2 text-slate-600 flex-1" data-copy=".text"></p>
-            <a href="services.html" class="mt-4 font-semibold text-sky-700 hover:underline" data-copy="home.services.linkLabel"></a>
+            <div class="text-4xl">🏡</div>
+            <h3 class="mt-4 text-xl font-semibold">Pre-purchase inspection</h3>
+            <p class="mt-2 text-slate-600 flex-1">A full building and pest check before you exchange contracts, so you can negotiate or walk away with confidence.</p>
+            <a href="services.html" class="mt-4 font-semibold text-sky-700 hover:underline">Learn more →</a>
           </article>
-        </template>
+        
+          <article class="bg-white rounded-2xl ring-1 ring-slate-200 p-6 flex flex-col">
+            <div class="text-4xl">📋</div>
+            <h3 class="mt-4 text-xl font-semibold">Pre-sale inspection</h3>
+            <p class="mt-2 text-slate-600 flex-1">Find and fix problems before buyers do, and give them a report they can trust from day one.</p>
+            <a href="services.html" class="mt-4 font-semibold text-sky-700 hover:underline">Learn more →</a>
+          </article>
+        
+          <article class="bg-white rounded-2xl ring-1 ring-slate-200 p-6 flex flex-col">
+            <div class="text-4xl">🏗️</div>
+            <h3 class="mt-4 text-xl font-semibold">New build stages</h3>
+            <p class="mt-2 text-slate-600 flex-1">Independent checks at slab, frame, lock-up and handover, so defects are fixed while the builder is still on site.</p>
+            <a href="services.html" class="mt-4 font-semibold text-sky-700 hover:underline">Learn more →</a>
+          </article>
+        
       </div>
     </section>
 
     <!-- How it works -->
     <section>
-      <h2 class="text-3xl font-bold tracking-tight" data-copy="home.steps.title"></h2>
+      <h2 class="text-3xl font-bold tracking-tight">How it works</h2>
       <ol class="mt-8 grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
-        <template data-copy-each="home.steps.items">
+        
           <li class="bg-white rounded-2xl ring-1 ring-slate-200 p-6">
-            <h3 class="font-semibold" data-copy=".title"></h3>
-            <p class="mt-2 text-sm text-slate-600" data-copy=".text"></p>
+            <h3 class="font-semibold">Book online</h3>
+            <p class="mt-2 text-sm text-slate-600">Pick a package and a time that suits you. We'll confirm with the agent.</p>
           </li>
-        </template>
+        
+          <li class="bg-white rounded-2xl ring-1 ring-slate-200 p-6">
+            <h3 class="font-semibold">We inspect</h3>
+            <p class="mt-2 text-sm text-slate-600">Two to three hours on site. You're welcome to come along and ask questions.</p>
+          </li>
+        
+          <li class="bg-white rounded-2xl ring-1 ring-slate-200 p-6">
+            <h3 class="font-semibold">Get your report</h3>
+            <p class="mt-2 text-sm text-slate-600">A clear report with photos lands in your inbox the same day.</p>
+          </li>
+        
+          <li class="bg-white rounded-2xl ring-1 ring-slate-200 p-6">
+            <h3 class="font-semibold">Talk it through</h3>
+            <p class="mt-2 text-sm text-slate-600">Your inspector calls to explain the findings and answer anything.</p>
+          </li>
+        
       </ol>
     </section>
 
     <!-- Pricing -->
     <section id="pricing">
-      <h2 class="text-3xl font-bold tracking-tight" data-copy="home.pricing.title"></h2>
-      <p class="mt-2 text-slate-600" data-copy="home.pricing.intro"></p>
+      <h2 class="text-3xl font-bold tracking-tight">Simple, upfront pricing</h2>
+      <p class="mt-2 text-slate-600">Prices include GST. No surprise fees on the day.</p>
       <div class="mt-8 grid md:grid-cols-3 gap-6 items-start">
-        <template data-copy-each="home.pricing.packages">
+        
           <article class="relative bg-white rounded-2xl ring-1 ring-slate-200 p-6 flex flex-col">
-            <span data-copy-if=".popular" class="absolute -top-3 left-6 bg-sky-600 text-white text-xs font-semibold px-3 py-1 rounded-full" data-copy="home.pricing.popularLabel"></span>
-            <h3 class="text-lg font-semibold" data-copy=".name"></h3>
-            <p class="mt-2"><span class="text-4xl font-extrabold" data-copy=".price"></span> <span class="text-sm text-slate-500" data-copy=".note"></span></p>
+            
+            <h3 class="text-lg font-semibold">Building only</h3>
+            <p class="mt-2"><span class="text-4xl font-extrabold">$395</span> <span class="text-sm text-slate-500">Up to 4 bedrooms</span></p>
             <ul class="mt-5 space-y-2 text-sm">
-              <template data-copy-each=".features"><li class="flex gap-2"><span class="text-emerald-600">✓</span><span data-copy="."></span></li></template>
+              <li class="flex gap-2"><span class="text-emerald-600">✓</span><span>Full structural inspection</span></li><li class="flex gap-2"><span class="text-emerald-600">✓</span><span>Roof space and sub-floor</span></li><li class="flex gap-2"><span class="text-emerald-600">✓</span><span>Same-day photo report</span></li>
             </ul>
-            <a href="book.html" class="mt-6 text-center bg-sky-600 text-white font-semibold px-5 py-2.5 rounded-full hover:bg-sky-700 transition" data-copy="home.pricing.button"></a>
+            <a href="book.html" class="mt-6 text-center bg-sky-600 text-white font-semibold px-5 py-2.5 rounded-full hover:bg-sky-700 transition">Book this package</a>
           </article>
-        </template>
+        
+          <article class="relative bg-white rounded-2xl ring-1 ring-slate-200 p-6 flex flex-col">
+            <span class="absolute -top-3 left-6 bg-sky-600 text-white text-xs font-semibold px-3 py-1 rounded-full">Most popular</span>
+            <h3 class="text-lg font-semibold">Building + pest</h3>
+            <p class="mt-2"><span class="text-4xl font-extrabold">$545</span> <span class="text-sm text-slate-500">Up to 4 bedrooms</span></p>
+            <ul class="mt-5 space-y-2 text-sm">
+              <li class="flex gap-2"><span class="text-emerald-600">✓</span><span>Everything in Building only</span></li><li class="flex gap-2"><span class="text-emerald-600">✓</span><span>Termite and timber pest check</span></li><li class="flex gap-2"><span class="text-emerald-600">✓</span><span>Thermal imaging camera</span></li><li class="flex gap-2"><span class="text-emerald-600">✓</span><span>Follow-up call with your inspector</span></li>
+            </ul>
+            <a href="book.html" class="mt-6 text-center bg-sky-600 text-white font-semibold px-5 py-2.5 rounded-full hover:bg-sky-700 transition">Book this package</a>
+          </article>
+        
+          <article class="relative bg-white rounded-2xl ring-1 ring-slate-200 p-6 flex flex-col">
+            
+            <h3 class="text-lg font-semibold">New build stage</h3>
+            <p class="mt-2"><span class="text-4xl font-extrabold">$450</span> <span class="text-sm text-slate-500">Per stage</span></p>
+            <ul class="mt-5 space-y-2 text-sm">
+              <li class="flex gap-2"><span class="text-emerald-600">✓</span><span>Slab, frame, lock-up or handover</span></li><li class="flex gap-2"><span class="text-emerald-600">✓</span><span>Checked against the plans</span></li><li class="flex gap-2"><span class="text-emerald-600">✓</span><span>Defect list for your builder</span></li>
+            </ul>
+            <a href="book.html" class="mt-6 text-center bg-sky-600 text-white font-semibold px-5 py-2.5 rounded-full hover:bg-sky-700 transition">Book this package</a>
+          </article>
+        
       </div>
     </section>
 
     <!-- Report teaser -->
     <section class="grid lg:grid-cols-2 gap-10 items-center bg-white rounded-3xl ring-1 ring-slate-200 p-8 sm:p-12">
       <div>
-        <h2 class="text-3xl font-bold tracking-tight" data-copy="home.reportTeaser.title"></h2>
-        <p class="mt-3 text-slate-600" data-copy="home.reportTeaser.text"></p>
-        <a href="sample-report.html" class="mt-6 inline-block bg-sky-600 text-white font-semibold px-6 py-3 rounded-full hover:bg-sky-700 transition" data-copy="home.reportTeaser.button"></a>
+        <h2 class="text-3xl font-bold tracking-tight">Reports you can actually read</h2>
+        <p class="mt-3 text-slate-600">Every finding is rated Pass, Monitor or Repair, with a photo and a plain-English note. No jargon, no 80-page PDFs.</p>
+        <a href="sample-report.html" class="mt-6 inline-block bg-sky-600 text-white font-semibold px-6 py-3 rounded-full hover:bg-sky-700 transition">Open the sample report</a>
       </div>
       <div class="space-y-3">
-        <template data-copy-each="home.reportTeaser.ratings">
-          <div class="rounded-xl border-l-4 bg-slate-50 px-4 py-3 flex items-center gap-3" data-copy-rating-border=".label">
-            <span class="text-xs font-semibold rounded-full px-2.5 py-1" data-copy-rating=".label" data-copy=".label"></span>
-            <span class="text-sm" data-copy=".text"></span>
+        
+          <div class="rounded-xl border-l-4 bg-slate-50 px-4 py-3 flex items-center gap-3 border-emerald-500">
+            <span class="text-xs font-semibold rounded-full px-2.5 py-1 bg-emerald-100 text-emerald-800">Pass</span>
+            <span class="text-sm">Roof framing sound, no movement</span>
           </div>
-        </template>
+        
+          <div class="rounded-xl border-l-4 bg-slate-50 px-4 py-3 flex items-center gap-3 border-amber-500">
+            <span class="text-xs font-semibold rounded-full px-2.5 py-1 bg-amber-100 text-amber-800">Monitor</span>
+            <span class="text-sm">Minor cracking to rear patio slab</span>
+          </div>
+        
+          <div class="rounded-xl border-l-4 bg-slate-50 px-4 py-3 flex items-center gap-3 border-rose-500">
+            <span class="text-xs font-semibold rounded-full px-2.5 py-1 bg-rose-100 text-rose-800">Repair</span>
+            <span class="text-sm">Leaking shower recess in ensuite</span>
+          </div>
+        
       </div>
     </section>
 
     <!-- Testimonials -->
     <section>
-      <h2 class="text-3xl font-bold tracking-tight" data-copy="home.testimonials.title"></h2>
+      <h2 class="text-3xl font-bold tracking-tight">What our clients say</h2>
       <div class="mt-8 grid md:grid-cols-2 gap-6">
-        <template data-copy-each="home.testimonials.items">
+        
           <figure class="bg-white rounded-2xl ring-1 ring-slate-200 p-6">
-            <blockquote class="text-lg" data-copy=".quote"></blockquote>
+            <blockquote class="text-lg">They found a leaking shower the agent never mentioned. We negotiated $8,000 off the price.</blockquote>
             <figcaption class="mt-4 flex items-center gap-3">
-              <span class="size-10 rounded-full bg-sky-100 text-sky-700 font-semibold grid place-items-center" data-copy=".initials"></span>
-              <span><span class="block font-semibold" data-copy=".name"></span><span class="block text-sm text-slate-500" data-copy=".role"></span></span>
+              <span class="size-10 rounded-full bg-sky-100 text-sky-700 font-semibold grid place-items-center">PS</span>
+              <span><span class="block font-semibold">Priya S.</span><span class="block text-sm text-slate-500">First home buyer</span></span>
             </figcaption>
           </figure>
-        </template>
+        
+          <figure class="bg-white rounded-2xl ring-1 ring-slate-200 p-6">
+            <blockquote class="text-lg">Clear, fast and they actually picked up the phone. I send all my buyers to PropCare Inspections now.</blockquote>
+            <figcaption class="mt-4 flex items-center gap-3">
+              <span class="size-10 rounded-full bg-sky-100 text-sky-700 font-semibold grid place-items-center">DM</span>
+              <span><span class="block font-semibold">Daniel M.</span><span class="block text-sm text-slate-500">Buyer's agent</span></span>
+            </figcaption>
+          </figure>
+        
       </div>
     </section>
 
     <!-- FAQ -->
     <section>
-      <h2 class="text-3xl font-bold tracking-tight" data-copy="home.faq.title"></h2>
+      <h2 class="text-3xl font-bold tracking-tight">Common questions</h2>
       <div class="mt-8 space-y-3">
-        <template data-copy-each="home.faq.items">
+        
           <details class="bg-white rounded-2xl ring-1 ring-slate-200 p-5 group">
-            <summary class="font-semibold cursor-pointer" data-copy=".question"></summary>
-            <p class="mt-3 text-slate-600" data-copy=".answer"></p>
+            <summary class="font-semibold cursor-pointer">How long does an inspection take?</summary>
+            <p class="mt-3 text-slate-600">Most homes take two to three hours. Larger or older properties can take longer.</p>
           </details>
-        </template>
+        
+          <details class="bg-white rounded-2xl ring-1 ring-slate-200 p-5 group">
+            <summary class="font-semibold cursor-pointer">Do I need to be there?</summary>
+            <p class="mt-3 text-slate-600">It's not required, but you're welcome. Many clients come for the last 30 minutes for a walk-through.</p>
+          </details>
+        
+          <details class="bg-white rounded-2xl ring-1 ring-slate-200 p-5 group">
+            <summary class="font-semibold cursor-pointer">When will I get my report?</summary>
+            <p class="mt-3 text-slate-600">The same day for most inspections, usually by 7pm.</p>
+          </details>
+        
+          <details class="bg-white rounded-2xl ring-1 ring-slate-200 p-5 group">
+            <summary class="font-semibold cursor-pointer">Are you independent from the agent?</summary>
+            <p class="mt-3 text-slate-600">Yes. We work for you, not the seller or the agent, and we never accept referral fees.</p>
+          </details>
+        
       </div>
     </section>
 
     <!-- Call to action -->
     <section class="rounded-3xl bg-slate-900 text-white p-8 sm:p-12 flex flex-wrap items-center justify-between gap-6">
       <div>
-        <h2 class="text-3xl font-bold" data-copy="home.cta.title"></h2>
-        <p class="mt-2 text-slate-300" data-copy="home.cta.text"></p>
+        <h2 class="text-3xl font-bold">Ready to book?</h2>
+        <p class="mt-2 text-slate-300">Most inspections can be done within 48 hours.</p>
       </div>
-      <a href="book.html" class="bg-sky-600 text-white font-semibold px-6 py-3 rounded-full hover:bg-sky-700 transition" data-copy="home.cta.button"></a>
+      <a href="book.html" class="bg-sky-600 text-white font-semibold px-6 py-3 rounded-full hover:bg-sky-700 transition">Book a demonstration</a>
     </section>
   </main>
 
-  <div data-site-footer></div>
+  <!-- Shared footer: build.mjs puts this on every page where it has <div data-site-footer></div> -->
+<footer class="bg-slate-900 text-slate-400 text-sm">
+  <div class="max-w-6xl mx-auto px-4 py-12 grid gap-8 md:grid-cols-3">
+    <div>
+      <p class="font-bold text-white text-base"><span>🏠</span> <span>PropCare</span> <span>Inspections</span></p>
+      <p class="mt-2">Licensed, insured inspectors who explain what they find in plain English, with a full report the same day.</p>
+    </div>
+    <div>
+      <p class="font-semibold text-white">Explore</p>
+      <ul class="mt-2 space-y-1"><li><a class="hover:text-white" href="index.html">Home</a></li><li><a class="hover:text-white" href="services.html">Services</a></li><li><a class="hover:text-white" href="sample-report.html">Sample report</a></li><li><a class="hover:text-white" href="index.html#pricing">Pricing</a></li></ul>
+    </div>
+    <div>
+      <p class="font-semibold text-white">Talk to us</p>
+      <ul class="mt-2 space-y-1">
+        <li><a class="hover:text-white" href="tel:1300000000">1300 000 000</a></li>
+        <li><a class="hover:text-white" href="mailto:hello@propcare-inspections.example">hello@propcare-inspections.example</a></li>
+        <li>Monday to Saturday, 7am to 6pm</li>
+        <li>Sydney metro and the Central Coast</li>
+      </ul>
+    </div>
+  </div>
+  <div class="border-t border-slate-800">
+    <div class="max-w-6xl mx-auto px-4 py-4 flex flex-wrap justify-between gap-2">
+      <span>© 2026 PropCare Inspections (a prototype). Not a real business.</span><span>Built with Tailwind CSS</span>
+    </div>
+  </div>
+</footer>
 
-  <script src="content/site.js"></script>
-  <script src="content/home.js"></script>
+
   <script src="shared/site.js"></script>
   <!-- 🎨 Style picker: change fonts, colours and borders (delete this line to remove) -->
   <script src="shared/style-picker.js"></script>

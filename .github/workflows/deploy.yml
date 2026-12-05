@@ -19,11 +19,14 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v7
-      # No build step: the site is plain HTML that loads everything from CDNs.
+      # Bakes the words in content/*.md into the pages (no dependencies to install).
+      - name: Build pages
+        run: node build.mjs
       - name: Assemble site
         run: |
           mkdir -p _site
-          rsync -a --exclude '.git' --exclude '.github' --exclude '.claude' --exclude '_site' --exclude '*.md' ./ _site/
+          rsync -a --exclude '.git' --exclude '.github' --exclude '.claude' --exclude '_site' --exclude '*.md' \
+            --exclude '/templates/' --exclude '/content/' --exclude '/build.mjs' ./ _site/
           touch _site/.nojekyll
       - uses: actions/upload-pages-artifact@v5
         with:
