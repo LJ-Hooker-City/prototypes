@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en-AU">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- Template: build.mjs fills in the words from content/site.md and content/book.md and writes ../book.html -->
+  <title data-copy="book.meta.title"></title>
+  <meta name="description" data-copy-attr="content:book.meta.description">
+  <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.1.11"></script>
+</head>
+<body class="bg-slate-50 text-slate-800 antialiased">
+
+  <div data-site-header></div>
+
+  <!-- Page header -->
+  <header class="bg-gradient-to-br from-sky-100 via-white to-emerald-50 border-b border-slate-200">
+    <div class="max-w-6xl mx-auto px-4 py-16">
+      <span class="text-xs font-semibold uppercase tracking-widest text-sky-700" data-copy="book.header.eyebrow"></span>
+      <h1 class="mt-2 text-4xl sm:text-5xl font-extrabold tracking-tight" data-copy="book.header.title"></h1>
+      <p class="mt-4 text-lg text-slate-600 max-w-2xl" data-copy="book.header.intro"></p>
+    </div>
+  </header>
+
+  <main class="max-w-6xl mx-auto px-4 py-16 grid lg:grid-cols-12 gap-8 items-start">
+
+    <!-- Booking form -->
+    <form data-demo-form class="lg:col-span-8 bg-white rounded-2xl ring-1 ring-slate-200 p-6 sm:p-8 grid sm:grid-cols-2 gap-5">
+      <label class="block"><span class="text-sm font-medium" data-copy="book.form.name.label"></span><input required class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-sky-500" data-copy-attr="placeholder:book.form.name.placeholder"></label>
+      <label class="block"><span class="text-sm font-medium" data-copy="book.form.email.label"></span><input type="email" required class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-sky-500" data-copy-attr="placeholder:book.form.email.placeholder"></label>
+      <label class="block"><span class="text-sm font-medium" data-copy="book.form.phone.label"></span><input type="tel" class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-sky-500" data-copy-attr="placeholder:book.form.phone.placeholder"></label>
+      <label class="block"><span class="text-sm font-medium" data-copy="book.form.package.label"></span>
+        <select class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 bg-white focus:outline-none focus:ring-2 focus:ring-sky-500">
+          <template data-copy-each="book.form.package.options"><option data-copy="."></option></template>
+        </select>
+      </label>
+      <fieldset class="sm:col-span-2"><legend class="text-sm font-medium mb-2" data-copy="book.form.format.label"></legend>
+        <div class="flex flex-wrap gap-3">
+          <template data-copy-each="book.form.format.options"><label class="flex items-center gap-2 rounded-lg border border-slate-300 px-4 py-2 has-[:checked]:border-sky-500 has-[:checked]:bg-sky-50"><input type="radio" name="format" required class="size-4 accent-sky-600"> <span data-copy="."></span></label></template>
+        </div>
+      </fieldset>
+      <label class="block sm:col-span-2"><span class="text-sm font-medium" data-copy="book.form.address.label"></span><input required class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-sky-500" data-copy-attr="placeholder:book.form.address.placeholder"></label>
+      <label class="block"><span class="text-sm font-medium" data-copy="book.form.date.label"></span><input type="date" class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-sky-500"></label>
+      <label class="block"><span class="text-sm font-medium" data-copy="book.form.time.label"></span>
+        <select class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 bg-white focus:outline-none focus:ring-2 focus:ring-sky-500">
+          <template data-copy-each="book.form.time.options"><option data-copy="."></option></template>
+        </select>
+      </label>
+      <fieldset class="sm:col-span-2"><legend class="text-sm font-medium mb-2" data-copy="book.form.addonsLabel"></legend>
+        <div class="flex flex-wrap gap-5">
+          <template data-copy-each="book.form.addons"><label class="flex items-center gap-2"><input type="checkbox" class="size-4 accent-sky-600"> <span data-copy="."></span></label></template>
+        </div>
+      </fieldset>
+      <label class="block sm:col-span-2"><span class="text-sm font-medium" data-copy="book.form.notes.label"></span><textarea rows="3" class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-sky-500" data-copy-attr="placeholder:book.form.notes.placeholder"></textarea></label>
+      <div class="sm:col-span-2"><button class="bg-sky-600 text-white font-semibold px-6 py-3 rounded-full hover:bg-sky-700 transition" data-copy="book.form.submit"></button></div>
+      <p data-form-success class="hidden sm:col-span-2 rounded-xl bg-sky-50 text-sky-800 border border-sky-200 px-4 py-3" data-copy="book.form.success"></p>
+    </form>
+
+    <!-- Sidebar -->
+    <aside class="lg:col-span-4 space-y-6">
+      <div class="bg-white rounded-2xl ring-1 ring-slate-200 p-6">
+        <h2 class="font-semibold" data-copy="book.sidebar.nextTitle"></h2>
+        <ol class="mt-4 relative border-l-2 border-sky-200 ml-3 space-y-5">
+          <template data-copy-each="book.sidebar.next">
+            <li class="pl-6 relative"><span class="absolute -left-[9px] top-1 size-4 rounded-full bg-sky-600"></span><span class="text-sm" data-copy="."></span></li>
+          </template>
+        </ol>
+      </div>
+      <div class="rounded-2xl bg-slate-900 text-white p-6">
+        <h2 class="font-semibold" data-copy="book.sidebar.contactTitle"></h2>
+        <p class="mt-2 text-sm text-slate-300" data-copy="book.sidebar.contactText"></p>
+        <a class="mt-4 inline-block text-2xl font-bold hover:underline" data-copy="book.sidebar.contactPhone" data-copy-attr="href:book.sidebar.contactPhoneHref"></a>
+        <p class="mt-1 text-sm text-slate-400" data-copy="site.contact.hours"></p>
+      </div>
+    </aside>
+  </main>
+
+  <div data-site-footer></div>
+
+  <script src="shared/site.js"></script>
+  <!-- 🎨 Style picker: change fonts, colours and borders (delete this line to remove) -->
+  <script src="shared/style-picker.js"></script>
+</body>
+</html>
