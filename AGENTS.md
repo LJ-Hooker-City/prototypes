@@ -16,6 +16,7 @@ index.html              BUILT: Home: hero, stats, services (with add-ons), how i
 book.html               BUILT: Short booking form (demo only, sends nothing)
 shared/site.js          Runs the mobile menu, tabs, pop-up and demo form
 shared/style-picker.js  🎨 Style picker (fonts, colours, borders). Every page loads it before </body>.
+shared/analytics.js     Starts Amplitude analytics and tags events with the environment (local / testing / production)
 shared/booking-stats.js 📊 Booking stats: bookings per 100 visits, counted in this browser only. Every page loads it.
 .claude/skills/copy-changes/  Skill for changing words (read SKILL.md before any copy change)
 ```
@@ -51,8 +52,10 @@ shared/booking-stats.js 📊 Booking stats: bookings per 100 visits, counted in 
    pull request with a preview, so nothing is lost). If someone asks to see an alternative
    side by side, copy the template with a short descriptive name (e.g. `templates/index-dark.html`),
    build it, and say so.
-9. **Amplitude analytics** is set up in each template's `<head>` (copy those lines into any new
-   template). `shared/site.js` sends a `Booking` event when the booking form is sent.
+9. **Amplitude analytics** lives in `shared/analytics.js`, loaded by two lines in each template's
+   `<head>` (copy them into any new template). It tags every event with `environment`:
+   `local`, `testing` (github.io) or `production`. `shared/site.js` sends a `Booking` event
+   when the booking form is sent.
 10. **It's a pretend business.** Keep the prototype banner, keep contact details obviously
    fake, and don't use real company names, logos or people.
 11. **Explain in plain language.** When you finish, tell the person which page(s) changed,
