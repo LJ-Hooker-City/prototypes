@@ -22,8 +22,6 @@ Every word on the site lives in the **`content`** folder, one Markdown (`.md`) f
 |---|---|
 | `content/site.md` | Every page: brand name, top menu, footer, phone and email |
 | `content/home.md` | Home page |
-| `content/services.md` | Services page |
-| `content/sample-report.md` | Sample report page |
 | `content/book.md` | Booking page |
 
 Just ask your AI agent in plain English, for example *"change the hero heading to 'Buy with confidence'"* or *"add a FAQ about how much it costs"*. It knows to edit these files.
@@ -40,6 +38,6 @@ The pages themselves (`index.html` and friends) are built from the layouts in **
 
 ## Tips for talking to your AI
 
-- Name the section: *"the pricing cards"*, *"the FAQ"*, *"the How it works steps"*, *"the ratings pop-up on the sample report"*.
+- Name the section: *"the services cards"*, *"the FAQ"*, *"the How it works steps"*, *"the booking form"*.
 - Be specific about feelings: *"more trustworthy"*, *"less cluttered"*, *"friendlier"*.
 - Want to compare? Ask for an alternative version as a separate page: *"make a dark version of the home page as a separate page so I can compare"*.

@@ -7,7 +7,7 @@ description: How to change the words (copy) on the Keystone Inspections prototyp
 
 Every word on the site comes from the Markdown files in `content/`. `node build.mjs` puts
 those words into the layouts in `templates/` and writes the finished pages (`index.html`,
-`services.html`, ...) to the project folder. The templates contain only layout and Tailwind
+`book.html`) to the project folder. The templates contain only layout and Tailwind
 classes, plus `data-copy` markers saying which piece of copy goes where.
 **Change words in `content/`. Never edit the built `.html` pages in the project folder**
 (the next build replaces them), and never type words into `templates/`.
@@ -18,8 +18,6 @@ classes, plus `data-copy` markers saying which piece of copy goes where.
 |---|---|---|
 | `content/site.md` | every page: brand, prototype banner, top menu, footer, phone/email/hours | `site.` |
 | `content/home.md` | `index.html` | `home.` |
-| `content/services.md` | `services.html` | `services.` |
-| `content/sample-report.md` | `sample-report.html` | `sample-report.` |
 | `content/book.md` | `book.html` | `book.` |
 
 The file name is the first part of the path, and the headings and names give the rest.
@@ -55,7 +53,7 @@ text: A full building and pest check...
 ## Steps
 
 1. **Find the text** in `content/` (search for a few words of it). If the request names
-   a page section ("the FAQ", "the pricing cards", "the hero"), the headings are named after it.
+   a page section ("the FAQ", "the services", "the hero"), the headings are named after it.
 2. **Edit only the text** after `name: ` or `- `. Keep the names, headings and their `#` levels.
 3. **Lists**: for a list of short texts, add, remove or move `- ` lines. For a list of items
    (`### - Something` headings), copy a whole item (its heading and every line under it, down to
@@ -76,8 +74,6 @@ text: A full building and pest check...
 - **Plain text only.** Text is inserted as-is, so HTML tags or Markdown formatting such as
   `**bold**` show literally. For a highlighted word, the content already splits it out
   (e.g. `title` + `titleHighlight`).
-- **Ratings** in `sample-report.md` must be exactly `Pass`, `Monitor` or `Repair`
-  (they pick the colour).
 - **Never rename or delete a name or heading that a template uses** unless you also update the
   template's `data-copy` markers. The build will tell you if you got it wrong.
 - **Prices, phone numbers and emails** are just copy. Change them in `content/`. `phoneHref`

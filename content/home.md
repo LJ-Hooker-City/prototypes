@@ -12,7 +12,7 @@
 
 ## meta
 title: PropCare Inspections · Building and pest inspections
-description: Independent pre-purchase building and pest inspections with same-day reports.
+description: Independent pre-purchase, pre-sale, new build and pest inspections with same-day reports.
 
 ## hero
 eyebrow: Same-day reports
@@ -21,7 +21,7 @@ titleHighlight: before you sign
 intro: Independent building and pest inspections from licensed inspectors. We check the whole property, explain it on the spot and send a clear, photo-filled report the same day.
 primaryButton: Book a demonstration
 buttonNote: Choose a demonstration in person or on Zoom.
-secondaryButton: See a sample report
+secondaryButton: See our services
 checklistTitle: Every inspection includes
 checklist:
 - Roof space, sub-floor and every room
@@ -49,25 +49,87 @@ label: Insurance cover
 
 ## services
 title: What we inspect
-intro: Whether you're buying, selling or building, we'll tell you what's sound, what needs watching and what needs fixing.
-linkLabel: Learn more →
+intro: From your first home to your fifth investment property, we check what matters and explain it clearly.
+includesLabel: What's included
 
 ### items
 
-#### - Pre-purchase inspection
+#### - Pre-purchase building and pest
 icon: 🏡
-title: Pre-purchase inspection
-text: A full building and pest check before you exchange contracts, so you can negotiate or walk away with confidence.
+title: Pre-purchase building and pest
+text: Our most popular inspection. A full check of the structure, roof, sub-floor and wet areas, plus a timber pest inspection, before you exchange.
+includes:
+- Structural defects and safety hazards
+- Termite activity and conducive conditions
+- Moisture testing in wet areas
+- Same-day photo report
 
 #### - Pre-sale inspection
 icon: 📋
 title: Pre-sale inspection
-text: Find and fix problems before buyers do, and give them a report they can trust from day one.
+text: Know what buyers will find before they find it. Fix the small things early and share the report to speed up the sale.
+includes:
+- Full building inspection
+- Shareable report for buyers
+- Priority repair list
 
-#### - New build stages
+#### - New build stage inspections
 icon: 🏗️
-title: New build stages
-text: Independent checks at slab, frame, lock-up and handover, so defects are fixed while the builder is still on site.
+title: New build stage inspections
+text: An independent set of eyes at each key stage of construction, so defects are fixed before they're covered up.
+includes:
+- Slab, frame, lock-up and handover
+- Checked against your plans
+- Defect list ready to send to the builder
+
+#### - Timber pest inspection
+icon: 🐜
+title: Timber pest inspection
+text: A thorough termite and timber pest check, including thermal imaging and moisture readings.
+includes:
+- Thermal imaging camera
+- Moisture meter readings
+- Treatment recommendations
+
+#### - Dilapidation report
+icon: 🏚️
+title: Dilapidation report
+text: A detailed record of a property's condition before nearby building or demolition work starts.
+includes:
+- Dated photos of every room
+- Existing cracks and damage recorded
+- Report accepted by councils and insurers
+
+#### - Rental condition report
+icon: 🔑
+title: Rental condition report
+text: A clear, independent record of condition at the start or end of a lease, for landlords and property managers.
+includes:
+- Room-by-room photo record
+- Smoke alarm and safety check
+- Ready within 24 hours
+
+### addons
+title: Add-ons
+intro: Ask about any of these when you book.
+
+#### items
+
+##### - Pool safety check
+name: Pool safety check
+detail: Fence, gate and signage checked against current standards
+
+##### - Drone roof inspection
+name: Drone roof inspection
+detail: For steep or high roofs we can't safely walk on
+
+##### - Asbestos screening
+name: Asbestos screening
+detail: Visual check for materials likely to contain asbestos
+
+##### - Re-inspection
+name: Re-inspection
+detail: Check that agreed repairs have been done properly
 
 ## steps
 title: How it works
@@ -76,7 +138,7 @@ title: How it works
 
 #### - Book online
 title: Book online
-text: Pick a package and a time that suits you. We'll confirm with the agent.
+text: Pick an inspection and a time that suits you. We'll confirm with the agent.
 
 #### - We inspect
 title: We inspect
@@ -89,62 +151,6 @@ text: A clear report with photos lands in your inbox the same day.
 #### - Talk it through
 title: Talk it through
 text: Your inspector calls to explain the findings and answer anything.
-
-## pricing
-title: Simple, upfront pricing
-intro: Prices include GST. No surprise fees on the day.
-popularLabel: Most popular
-button: Book this package
-
-### packages
-
-#### - Building only
-name: Building only
-price: $395
-note: Up to 4 bedrooms
-features:
-- Full structural inspection
-- Roof space and sub-floor
-- Same-day photo report
-
-#### - Building + pest
-name: Building + pest
-popular: yes
-price: $545
-note: Up to 4 bedrooms
-features:
-- Everything in Building only
-- Termite and timber pest check
-- Thermal imaging camera
-- Follow-up call with your inspector
-
-#### - New build stage
-name: New build stage
-price: $450
-note: Per stage
-features:
-- Slab, frame, lock-up or handover
-- Checked against the plans
-- Defect list for your builder
-
-## reportTeaser
-title: Reports you can actually read
-text: Every finding is rated Pass, Monitor or Repair, with a photo and a plain-English note. No jargon, no 80-page PDFs.
-button: Open the sample report
-
-### ratings
-
-#### - Pass
-label: Pass
-text: Roof framing sound, no movement
-
-#### - Monitor
-label: Monitor
-text: Minor cracking to rear patio slab
-
-#### - Repair
-label: Repair
-text: Leaking shower recess in ensuite
 
 ## testimonials
 title: What our clients say

@@ -5,7 +5,7 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Book a demonstration · PropCare Inspections</title>
-  <meta name="description" content="Book a building and pest inspection online in two minutes.">
+  <meta name="description" content="Book a demonstration in person or on Zoom in under a minute.">
   <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.1.11"></script>
   <!-- Amplitude analytics (project "default", US): visits, page views and clicks, session replay,
        and the "Booking" event sent by shared/site.js when the booking form is sent.
@@ -37,12 +37,12 @@
     <a href="index.html" class="font-bold text-lg tracking-tight"><span>🏠</span> <span>PropCare</span> <span class="text-sky-600">Inspections</span></a>
     <button type="button" data-menu-button class="md:hidden p-2 rounded-lg hover:bg-slate-100" aria-label="Open menu">☰</button>
     <div class="hidden md:flex items-center gap-8 text-sm font-medium">
-      <a class="hover:text-sky-600" href="index.html">Home</a><a class="hover:text-sky-600" href="services.html">Services</a><a class="hover:text-sky-600" href="sample-report.html">Sample report</a><a class="hover:text-sky-600" href="index.html#pricing">Pricing</a>
+      <a class="hover:text-sky-600" href="index.html">Home</a><a class="hover:text-sky-600" href="index.html#services">Services</a><a class="hover:text-sky-600" href="index.html#how-it-works">How it works</a><a class="hover:text-sky-600" href="index.html#faq">FAQ</a>
       <a class="bg-sky-600 text-white px-4 py-2 rounded-full hover:bg-sky-700 transition" href="book.html">Book a demonstration</a>
     </div>
   </div>
   <div id="mobileMenu" class="hidden md:hidden border-t border-slate-200 px-4 py-3 space-y-2 text-sm font-medium bg-white">
-    <a class="block" href="index.html">Home</a><a class="block" href="services.html">Services</a><a class="block" href="sample-report.html">Sample report</a><a class="block" href="index.html#pricing">Pricing</a>
+    <a class="block" href="index.html">Home</a><a class="block" href="index.html#services">Services</a><a class="block" href="index.html#how-it-works">How it works</a><a class="block" href="index.html#faq">FAQ</a>
     <a class="block text-sky-700" href="book.html">Book a demonstration</a>
   </div>
 </nav>
@@ -50,68 +50,31 @@
 
   <!-- Page header -->
   <header class="bg-gradient-to-br from-sky-100 via-white to-emerald-50 border-b border-slate-200">
-    <div class="max-w-6xl mx-auto px-4 py-16">
-      <span class="text-xs font-semibold uppercase tracking-widest text-sky-700">Book online</span>
-      <h1 class="mt-2 text-4xl sm:text-5xl font-extrabold tracking-tight">Book a demonstration</h1>
-      <p class="mt-4 text-lg text-slate-600 max-w-2xl">Tell us about the property and when suits you. We'll confirm your booking within one business hour.</p>
+    <div class="max-w-xl mx-auto px-4 py-16 text-center">
+      <h1 class="text-4xl sm:text-5xl font-extrabold tracking-tight">Book a demonstration</h1>
+      <p class="mt-4 text-lg text-slate-600">Leave your details and we'll be in touch within one business hour to confirm a time.</p>
     </div>
   </header>
 
-  <main class="max-w-6xl mx-auto px-4 py-16 grid lg:grid-cols-12 gap-8 items-start">
+  <main class="max-w-xl mx-auto px-4 py-12">
 
     <!-- Booking form -->
-    <form data-demo-form class="lg:col-span-8 bg-white rounded-2xl ring-1 ring-slate-200 p-6 sm:p-8 grid sm:grid-cols-2 gap-5">
+    <form data-demo-form class="bg-white rounded-2xl ring-1 ring-slate-200 p-6 sm:p-8 space-y-5">
       <label class="block"><span class="text-sm font-medium">Full name</span><input required class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-sky-500" placeholder="Alex Citizen"></label>
       <label class="block"><span class="text-sm font-medium">Email</span><input type="email" required class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-sky-500" placeholder="alex@example.com"></label>
-      <label class="block"><span class="text-sm font-medium">Mobile</span><input type="tel" class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-sky-500" placeholder="0400 000 000"></label>
-      <label class="block"><span class="text-sm font-medium">Inspection type</span>
-        <select class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 bg-white focus:outline-none focus:ring-2 focus:ring-sky-500">
-          <option>Building + pest ($545)</option><option>Building only ($395)</option><option>Pre-sale ($395)</option><option>New build stage ($450)</option><option>Timber pest only ($250)</option>
-        </select>
-      </label>
-      <fieldset class="sm:col-span-2"><legend class="text-sm font-medium mb-2">How would you like your demonstration?</legend>
+      <label class="block"><span class="text-sm font-medium">Mobile (optional)</span><input type="tel" class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-sky-500" placeholder="0400 000 000"></label>
+      <fieldset><legend class="text-sm font-medium mb-2">In person or on Zoom?</legend>
         <div class="flex flex-wrap gap-3">
           <label class="flex items-center gap-2 rounded-lg border border-slate-300 px-4 py-2 has-[:checked]:border-sky-500 has-[:checked]:bg-sky-50"><input type="radio" name="format" required class="size-4 accent-sky-600"> <span>In person</span></label><label class="flex items-center gap-2 rounded-lg border border-slate-300 px-4 py-2 has-[:checked]:border-sky-500 has-[:checked]:bg-sky-50"><input type="radio" name="format" required class="size-4 accent-sky-600"> <span>Zoom</span></label>
         </div>
       </fieldset>
-      <label class="block sm:col-span-2"><span class="text-sm font-medium">Property address</span><input required class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-sky-500" placeholder="12 Example Street, Sampleton NSW"></label>
-      <label class="block"><span class="text-sm font-medium">Preferred date</span><input type="date" class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-sky-500"></label>
-      <label class="block"><span class="text-sm font-medium">Preferred time</span>
-        <select class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 bg-white focus:outline-none focus:ring-2 focus:ring-sky-500">
-          <option>Morning (7am to 11am)</option><option>Midday (11am to 2pm)</option><option>Afternoon (2pm to 6pm)</option>
-        </select>
-      </label>
-      <fieldset class="sm:col-span-2"><legend class="text-sm font-medium mb-2">Add-ons</legend>
-        <div class="flex flex-wrap gap-5">
-          <label class="flex items-center gap-2"><input type="checkbox" class="size-4 accent-sky-600"> <span>Pool safety check</span></label><label class="flex items-center gap-2"><input type="checkbox" class="size-4 accent-sky-600"> <span>Drone roof inspection</span></label><label class="flex items-center gap-2"><input type="checkbox" class="size-4 accent-sky-600"> <span>Asbestos screening</span></label>
-        </div>
-      </fieldset>
-      <label class="block sm:col-span-2"><span class="text-sm font-medium">Anything we should know?</span><textarea rows="3" class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-sky-500" placeholder="Access details, agent's name, areas you're worried about..."></textarea></label>
-      <div class="sm:col-span-2"><button class="bg-sky-600 text-white font-semibold px-6 py-3 rounded-full hover:bg-sky-700 transition">Book a demonstration</button></div>
-      <p data-form-success class="hidden sm:col-span-2 rounded-xl bg-sky-50 text-sky-800 border border-sky-200 px-4 py-3">Thanks! This is a prototype, so nothing was sent, but on the real site you'd get a confirmation email now.</p>
+      <label class="block"><span class="text-sm font-medium">Preferred date (optional)</span><input type="date" class="mt-1 w-full rounded-lg border border-slate-300 px-3 py-2 focus:outline-none focus:ring-2 focus:ring-sky-500"></label>
+      <button class="w-full bg-sky-600 text-white font-semibold px-6 py-3 rounded-full hover:bg-sky-700 transition">Book a demonstration</button>
+      <p data-form-success class="hidden rounded-xl bg-sky-50 text-sky-800 border border-sky-200 px-4 py-3">Thanks! This is a prototype, so nothing was sent, but on the real site you'd get a confirmation email now.</p>
     </form>
 
-    <!-- Sidebar -->
-    <aside class="lg:col-span-4 space-y-6">
-      <div class="bg-white rounded-2xl ring-1 ring-slate-200 p-6">
-        <h2 class="font-semibold">What happens next</h2>
-        <ol class="mt-4 relative border-l-2 border-sky-200 ml-3 space-y-5">
-          
-            <li class="pl-6 relative"><span class="absolute -left-[9px] top-1 size-4 rounded-full bg-sky-600"></span><span class="text-sm">We confirm your demonstration time with you</span></li>
-          
-            <li class="pl-6 relative"><span class="absolute -left-[9px] top-1 size-4 rounded-full bg-sky-600"></span><span class="text-sm">In person: we meet you at the property. Zoom: we email you a link</span></li>
-          
-            <li class="pl-6 relative"><span class="absolute -left-[9px] top-1 size-4 rounded-full bg-sky-600"></span><span class="text-sm">We walk you through how an inspection works and answer your questions</span></li>
-          
-        </ol>
-      </div>
-      <div class="rounded-2xl bg-slate-900 text-white p-6">
-        <h2 class="font-semibold">Prefer to talk?</h2>
-        <p class="mt-2 text-sm text-slate-300">Call us and we'll book your demonstration over the phone.</p>
-        <a class="mt-4 inline-block text-2xl font-bold hover:underline" href="tel:+61416568188">0416 568 188</a>
-        <p class="mt-1 text-sm text-slate-400">Monday to Saturday, 7am to 6pm</p>
-      </div>
-    </aside>
+    <!-- Prefer to talk -->
+    <p class="mt-6 text-center text-sm text-slate-600"><span>Prefer to talk? Call us on</span> <a class="font-semibold text-sky-700 hover:underline" href="tel:+61416568188">0416 568 188</a></p>
   </main>
 
   <!-- Shared footer: build.mjs puts this on every page where it has <div data-site-footer></div> -->
@@ -123,7 +86,7 @@
     </div>
     <div>
       <p class="font-semibold text-white">Explore</p>
-      <ul class="mt-2 space-y-1"><li><a class="hover:text-white" href="index.html">Home</a></li><li><a class="hover:text-white" href="services.html">Services</a></li><li><a class="hover:text-white" href="sample-report.html">Sample report</a></li><li><a class="hover:text-white" href="index.html#pricing">Pricing</a></li></ul>
+      <ul class="mt-2 space-y-1"><li><a class="hover:text-white" href="index.html">Home</a></li><li><a class="hover:text-white" href="index.html#services">Services</a></li><li><a class="hover:text-white" href="index.html#how-it-works">How it works</a></li><li><a class="hover:text-white" href="index.html#faq">FAQ</a></li></ul>
     </div>
     <div>
       <p class="font-semibold text-white">Talk to us</p>

@@ -12,10 +12,8 @@ content/*.md            ALL the words on the site (one Markdown file per page, p
 templates/*.html        The layout of each page, with data-copy markers saying which words go where
 templates/partials/     The shared top menu (header.html) and footer (footer.html)
 build.mjs               Puts the words into the templates and writes the finished pages below
-index.html              BUILT: Home: hero, stats, services, how it works, pricing, report teaser, testimonials, FAQ, call to action
-services.html           BUILT: All services, add-ons table
-sample-report.html      BUILT: Sample inspection report: summary, tabs of findings, ratings pop-up
-book.html               BUILT: Booking form (demo only, sends nothing) and sidebar
+index.html              BUILT: Home: hero, stats, services (with add-ons), how it works, testimonials, FAQ, call to action
+book.html               BUILT: Short booking form (demo only, sends nothing)
 shared/site.js          Runs the mobile menu, tabs, pop-up and demo form
 shared/style-picker.js  🎨 Style picker (fonts, colours, borders). Every page loads it before </body>.
 shared/booking-stats.js 📊 Booking stats: bookings per 100 visits, counted in this browser only. Every page loads it.

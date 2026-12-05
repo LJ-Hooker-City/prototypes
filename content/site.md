@@ -30,15 +30,15 @@ href: index.html
 
 #### - Services
 label: Services
-href: services.html
+href: index.html#services
 
-#### - Sample report
-label: Sample report
-href: sample-report.html
+#### - How it works
+label: How it works
+href: index.html#how-it-works
 
-#### - Pricing
-label: Pricing
-href: index.html#pricing
+#### - FAQ
+label: FAQ
+href: index.html#faq
 
 ### button
 label: Book a demonstration

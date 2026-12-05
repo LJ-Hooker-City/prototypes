@@ -60,12 +60,9 @@ and deploys it to https://lj-hooker-city.github.io/prototypes/ for them to see.
 
 About the site: a prototype for a pretend property inspection business, "Keystone
 Inspections", built with Tailwind CSS. Pages:
-- Home (index.html): hero, stats row, "What we inspect" services, "How it works" steps,
-  pricing cards, report teaser, testimonials, FAQ, "Ready to book?" banner
-- Services (services.html): service cards with prices, add-ons table
-- Sample report (sample-report.html): summary score, tabs of findings rated
-  Pass / Monitor / Repair, "What do the ratings mean?" pop-up
-- Book (book.html): booking form and "What happens next" sidebar
+- Home (index.html): hero, stats row, "What we inspect" services with add-ons,
+  "How it works" steps, testimonials, FAQ, "Ready to book?" banner
+- Book (book.html): short booking form (name, email, mobile, in person or Zoom, date)
 Every page shares the top menu, a "Prototype only" banner and the footer. All the words
 live in config files, so wording changes are quick and safe. Changes are made to the
 pages themselves (each one gets a preview link to check first); a separate alternative

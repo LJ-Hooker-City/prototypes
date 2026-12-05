@@ -2,7 +2,7 @@
 // =====================================================================
 // PropCare Inspections: build the pages. No dependencies, nothing to install.
 //
-//   node build.mjs           checks the words and writes index.html, services.html, ...
+//   node build.mjs           checks the words and writes index.html, book.html, ...
 //   node build.mjs --check   only checks: fails if anything is broken or a page is out of date
 //
 // It reads:

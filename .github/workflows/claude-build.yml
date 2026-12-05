@@ -201,7 +201,7 @@ jobs:
                  as "before → after",
                - the link(s) to preview it once deployed (about 2 minutes), built as
                  https://lj-hooker-city.github.io/prototypes/<path>, e.g.
-                 https://lj-hooker-city.github.io/prototypes/services.html
+                 https://lj-hooker-city.github.io/prototypes/book.html
                  (the home page is https://lj-hooker-city.github.io/prototypes/),
                - how to ask for tweaks: add a comment on this Linear issue, then move it back to Todo.
                If you could not build it, instead write the specific questions you need answered.
