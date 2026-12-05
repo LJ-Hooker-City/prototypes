@@ -13,10 +13,6 @@ includesLabel: What's included
 fromLabel: From
 bookButton: Book this inspection
 
-## meta
-title: Services · PropCare Inspections
-description: Pre-purchase, pre-sale, new build and pest inspections.
-
 ## header
 eyebrow: Our services
 title: Inspections for every stage

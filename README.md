@@ -25,6 +25,7 @@ Every word on the site lives in the **`content`** folder, one Markdown (`.md`) f
 | `content/services.md` | Services page |
 | `content/sample-report.md` | Sample report page |
 | `content/book.md` | Booking page |
+| `content/seo.md` | How the site appears in Google and when shared on social apps: each page's title and description, the site address, business details, and whether search engines may list it |
 
 Just ask your AI agent in plain English, for example *"change the hero heading to 'Buy with confidence'"* or *"add a FAQ about how much it costs"*. It knows to edit these files.
 

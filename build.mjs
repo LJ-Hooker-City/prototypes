@@ -11,6 +11,7 @@
 //   templates/partials/     the shared top menu (header.html) and footer (footer.html)
 // and writes one finished, plain HTML page per template into the project folder, with the
 // words already in it, so pages open by double-clicking them and no words load at runtime.
+// It also writes sitemap.xml and robots.txt for search engines, from content/seo.md.
 //
 // MARKERS IN THE TEMPLATES (the path is "<content file name>.<heading>.<name>"):
 //   data-copy="home.hero.title"           puts that text inside the element
@@ -27,6 +28,9 @@
 //   data-copy-rating-border=".rating"     colours a left border the same way
 //   <div data-site-header></div>          the shared top menu goes here
 //   <div data-site-footer></div>          the shared footer goes here
+//   <div data-seo-head></div>             (inside <head>) the page title, description, social
+//                                         sharing tags and Google structured data, from
+//                                         content/seo.md (templates/partials/seo-head.html)
 //   data-nav-link                         menu link highlighted when it points at this page
 //
 // THE MARKDOWN FORMAT (see the note at the top of each content file):
@@ -200,14 +204,16 @@ function textAt(el, path, item, what) {
   return r.v;
 }
 
+// Removes the line break and indent before a dropped element, so it leaves no blank line.
+function trimTrailingSpace(out) {
+  if (out.length && out[out.length - 1].type === "text") out[out.length - 1] = { type: "text", text: out[out.length - 1].text.replace(/\n[ \t]*$/, "") };
+}
+
 // Returns the nodes that replace `nodes`, with every marker filled in and removed.
 function fill(nodes, item, ctx) {
   const out = [];
   for (const node of nodes) {
-    if (node.type === "raw" && node.text.startsWith("<!-- Template:")) { // note for template editors only
-      if (out.length && out[out.length - 1].type === "text") out[out.length - 1] = { type: "text", text: out[out.length - 1].text.replace(/\n[ \t]*$/, "") };
-      continue;
-    }
+    if (node.type === "raw" && node.text.startsWith("<!-- Template:")) { trimTrailingSpace(out); continue; } // note for template editors only
     if (node.type !== "el") { out.push(node); continue; }
     const el = node, at = `${el.file}:${el.line}`;
 
@@ -215,11 +221,23 @@ function fill(nodes, item, ctx) {
       out.push(...fill(clone(hasAttr(el, "data-site-header") ? ctx.header : ctx.footer), item, ctx));
       continue;
     }
+    if (hasAttr(el, "data-seo-head")) {
+      ctx.seoUsed = true;
+      if (ctx.seo) out.push(...fill(clone(seoHead), { v: ctx.seo.item, p: `seo.pages.${ctx.seo.key}` }, ctx));
+      continue;
+    }
+    if (hasAttr(el, "data-seo-jsonld")) {
+      dropAttr(el, "data-seo-jsonld");
+      if (!ctx.seo) continue;
+      el.children = [{ type: "text", text: ctx.seo.jsonld, raw: true }];
+      out.push(el);
+      continue;
+    }
     if (hasAttr(el, "data-copy-if")) {
       const r = lookup(getAttr(el, "data-copy-if"), item);
       if (r.error) errors.push(`${at}  ${r.error}`);
       if (r.p && r.v != null) markUsed(r.p, r.v);
-      if (!truthy(r.v)) continue;
+      if (!truthy(r.v)) { trimTrailingSpace(out); continue; }
       dropAttr(el, "data-copy-if");
     }
     if (el.name === "template" && hasAttr(el, "data-copy-each")) {
@@ -272,18 +290,106 @@ function render(nodes) {
   }).join("");
 }
 
+// ---------- 4b. Search engines and social sharing (content/seo.md) ----------
+const SEO = SITE.seo && typeof SITE.seo === "object" ? SITE.seo : {};
+const SEO_SITE = SEO.site || {};
+const seoErr = (msg) => errors.push(`content/seo.md  ${msg}`);
+if (!SITE.seo) seoErr(`is missing. It holds every page's title and description, so put it back`);
+let siteUrl = "";
+if (typeof SEO_SITE.url !== "string" || !/^https?:\/\/[^\s]+$/.test(SEO_SITE.url)) seoErr(`site.url should be the site's full web address, like https://www.example.com/`);
+else siteUrl = SEO_SITE.url.endsWith("/") ? SEO_SITE.url : SEO_SITE.url + "/";
+for (const key of ["name", "language", "locale", "robots"]) if (!truthy(SEO_SITE[key])) seoErr(`site.${key} is missing`);
+for (const key of ["url", "language"]) markUsed(`seo.site.${key}`, SEO_SITE[key]); // used in the sitemap and structured data
+const absUrl = (path) => (/^https?:\/\//.test(path) ? path : siteUrl + path.replace(/^\.?\//, ""));
+const pageUrl = (file) => (file === "index.html" ? siteUrl : siteUrl + file);
+
+// A setting from the page's own section, else from "## site". Returns its text (and marks it used).
+function seoPick(page, pageKey, name) {
+  for (const [v, path] of [[page[name], `seo.pages.${pageKey}.${name}`], [SEO_SITE[name], `seo.site.${name}`]]) {
+    if (truthy(v) && typeof v === "string") { markUsed(path, v); return v; }
+  }
+  return null;
+}
+
+function seoFor(file) {
+  const key = basename(file, ".html");
+  const page = SEO.pages && SEO.pages[key];
+  if (!page || typeof page !== "object" || Array.isArray(page)) {
+    seoErr(`has no section for ${file}. Add "### ${key}" with a title: and description: under "## pages"`);
+    return null;
+  }
+  for (const name of ["title", "description"]) if (typeof page[name] !== "string") seoErr(`pages.${key}.${name} is missing`);
+  if (typeof page.title === "string" && page.title.length > 60) warnings.push(`content/seo.md  pages.${key}.title is ${page.title.length} characters, so Google may cut it short (aim for 60 or fewer)`);
+  if (typeof page.description === "string" && page.description.length > 160) warnings.push(`content/seo.md  pages.${key}.description is ${page.description.length} characters, so Google may cut it short (aim for 160 or fewer)`);
+  const image = seoPick(page, key, "image");
+  const item = {
+    ...page,
+    url: pageUrl(file),
+    robots: seoPick(page, key, "robots") || "index, follow",
+    socialTitle: seoPick(page, key, "socialTitle") || page.title,
+    socialDescription: seoPick(page, key, "socialDescription") || page.description,
+    image: image ? absUrl(image) : null,
+    imageAlt: image ? seoPick(page, key, "imageAlt") : null,
+    twitterCard: image ? "summary_large_image" : "summary"
+  };
+  return { key, item, indexed: !/noindex/i.test(item.robots), jsonld: jsonLd(item) };
+}
+
+// Google's structured data (schema.org JSON-LD) for one page: the website, the business and the page.
+function jsonLd(item) {
+  const b = SEO.business && typeof SEO.business === "object" ? SEO.business : null;
+  const text = (v) => (truthy(v) && typeof v === "string" ? v : undefined);
+  const list = (v) => (Array.isArray(v) && v.length ? v : typeof v === "string" ? [v] : undefined);
+  const contact = (SITE.site && SITE.site.contact) || {};
+  if (b) markUsed("seo.business", b);
+  const address = b && (b.street || b.suburb || b.state || b.postcode || b.country) ? {
+    "@type": "PostalAddress", streetAddress: text(b.street), addressLocality: text(b.suburb),
+    addressRegion: text(b.state), postalCode: text(b.postcode), addressCountry: text(b.country)
+  } : undefined;
+  const graph = [
+    { "@type": "WebSite", "@id": `${siteUrl}#website`, url: siteUrl, name: text(SEO_SITE.name), inLanguage: text(SEO_SITE.language) },
+    b && {
+      "@type": text(b.type) || "LocalBusiness", "@id": `${siteUrl}#business`, name: text(b.name) || text(SEO_SITE.name),
+      description: text(b.description), url: siteUrl, telephone: text(b.telephone) || text(contact.phone),
+      email: text(b.email) || text(contact.email), image: item.image || undefined, logo: b.logo ? absUrl(b.logo) : undefined,
+      priceRange: text(b.priceRange), address, areaServed: list(b.areaServed), openingHours: list(b.openingHours), sameAs: list(b.sameAs)
+    },
+    {
+      "@type": "WebPage", "@id": `${item.url}#webpage`, url: item.url, name: item.title, description: item.description,
+      inLanguage: text(SEO_SITE.language), isPartOf: { "@id": `${siteUrl}#website` }, about: b ? { "@id": `${siteUrl}#business` } : undefined,
+      primaryImageOfPage: item.image ? { "@type": "ImageObject", url: item.image } : undefined
+    }
+  ].filter(Boolean);
+  // "<" is written as < so no text can close the <script> early.
+  const json = JSON.stringify({ "@context": "https://schema.org", "@graph": graph }, null, 2).replace(/</g, "\\u003c");
+  return "\n" + json.replace(/^/gm, "  ") + "\n  ";
+}
+
+const escXml = (s) => escAttr(s).replace(/'/g, "&apos;");
+function sitemap(seoPages) {
+  const urls = seoPages.filter((p) => p.indexed).map((p) => `  <url><loc>${escXml(p.item.url)}</loc></url>\n`).join("");
+  return `<?xml version="1.0" encoding="UTF-8"?>\n<!-- Built by build.mjs from content/seo.md. Pages whose robots setting says "noindex" are left out. -->\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${urls}</urlset>\n`;
+}
+const robotsTxt = () => `# Built by build.mjs from content/seo.md. Which pages search engines list is set by\n# each page's robots setting there; this file only points them at the sitemap.\nUser-agent: *\nAllow: /\n\nSitemap: ${siteUrl}sitemap.xml\n`;
+
 const header = parseHtml("templates/partials/header.html", readFileSync(join(ROOT, "templates/partials/header.html"), "utf8"));
 const footer = parseHtml("templates/partials/footer.html", readFileSync(join(ROOT, "templates/partials/footer.html"), "utf8"));
-const pages = [];
+const seoHead = parseHtml("templates/partials/seo-head.html", readFileSync(join(ROOT, "templates/partials/seo-head.html"), "utf8").trimEnd());
+const pages = [], seoPages = [];
 for (const page of readdirSync(join(ROOT, "templates")).filter((f) => f.endsWith(".html")).sort()) {
   const rel = `templates/${page}`;
   const nodes = parseHtml(rel, readFileSync(join(ROOT, rel), "utf8"));
-  const filled = fill(nodes, null, { page, header, footer });
+  const seo = seoFor(page);
+  if (seo) seoPages.push(seo);
+  const ctx = { page, header, footer, seo };
+  const filled = fill(nodes, null, ctx);
+  if (!ctx.seoUsed) errors.push(`${rel}  needs <div data-seo-head></div> inside <head> (it adds the page title, description and search engine tags)`);
   const banner = `<!-- Built by build.mjs from ${rel} and the words in content/*.md. Don't edit this file: edit those, then run  node build.mjs -->`;
   const doctype = filled.findIndex((n) => n.type === "raw" && /^<!doctype/i.test(n.text));
   filled.splice(doctype + 1, 0, { type: "text", text: "\n" }, { type: "raw", text: banner });
   pages.push({ page, html: render(filled) });
 }
+pages.push({ page: "sitemap.xml", html: sitemap(seoPages) }, { page: "robots.txt", html: robotsTxt() });
 
 // ---------- 5. Report ----------
 for (const [path, { used, where }] of leaves) if (!used) warnings.push(`${where}  ${path} is never shown on a page`);
@@ -298,8 +404,8 @@ if (CHECK_ONLY) {
     console.log(`❌ ${stale.map((p) => p.page).join(", ")} ${stale.length === 1 ? "is" : "are"} out of date. Run  node build.mjs  and commit the result.`);
     process.exit(1);
   }
-  console.log(`✅ Check passed: ${leaves.size} pieces of copy, ${pages.length} pages up to date.`);
+  console.log(`✅ Check passed: ${leaves.size} pieces of copy, ${pages.length - 2} pages, sitemap.xml and robots.txt up to date.`);
 } else {
   for (const { page, html } of stale) writeFileSync(join(ROOT, page), html);
-  console.log(`✅ Built ${pages.length} pages from ${leaves.size} pieces of copy` + (stale.length ? ` (updated: ${stale.map((p) => p.page).join(", ")}).` : " (no changes)."));
+  console.log(`✅ Built ${pages.length - 2} pages, sitemap.xml and robots.txt from ${leaves.size} pieces of copy` + (stale.length ? ` (updated: ${stale.map((p) => p.page).join(", ")}).` : " (no changes)."));
 }

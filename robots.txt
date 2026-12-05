@@ -1,0 +1,6 @@
+# Built by build.mjs from content/seo.md. Which pages search engines list is set by
+# each page's robots setting there; this file only points them at the sitemap.
+User-agent: *
+Allow: /
+
+Sitemap: https://lj-hooker-city.github.io/prototypes/sitemap.xml

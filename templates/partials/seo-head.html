@@ -1,0 +1,19 @@
+<!-- Template: build.mjs puts this in every page's <head> where it has <div data-seo-head></div>. The words come from content/seo.md ("." is this page's section under "## pages"). --><title data-copy=".title"></title>
+  <meta name="description" data-copy-attr="content:.description">
+  <meta name="robots" data-copy-attr="content:.robots">
+  <link rel="canonical" data-copy-attr="href:.url">
+  <meta name="theme-color" data-copy-if="seo.site.themeColor" data-copy-attr="content:seo.site.themeColor">
+  <meta property="og:type" content="website">
+  <meta property="og:site_name" data-copy-attr="content:seo.site.name">
+  <meta property="og:locale" data-copy-attr="content:seo.site.locale">
+  <meta property="og:url" data-copy-attr="content:.url">
+  <meta property="og:title" data-copy-attr="content:.socialTitle">
+  <meta property="og:description" data-copy-attr="content:.socialDescription">
+  <meta property="og:image" data-copy-if=".image" data-copy-attr="content:.image">
+  <meta property="og:image:alt" data-copy-if=".imageAlt" data-copy-attr="content:.imageAlt">
+  <meta name="twitter:card" data-copy-attr="content:.twitterCard">
+  <meta name="twitter:site" data-copy-if="seo.site.twitterHandle" data-copy-attr="content:seo.site.twitterHandle">
+  <meta name="twitter:title" data-copy-attr="content:.socialTitle">
+  <meta name="twitter:description" data-copy-attr="content:.socialDescription">
+  <meta name="twitter:image" data-copy-if=".image" data-copy-attr="content:.image">
+  <script type="application/ld+json" data-seo-jsonld></script>

@@ -12,10 +12,6 @@
 -->
 ratingsButton: What do the ratings mean?
 
-## meta
-title: Sample report · PropCare Inspections
-description: See what a PropCare Inspections building and pest inspection report looks like.
-
 ## header
 eyebrow: Sample report
 title: 12 Example Street, Sampleton NSW

@@ -10,10 +10,6 @@
   Then run:  node build.mjs   (it puts these words into the pages and checks them)
 -->
 
-## meta
-title: PropCare Inspections · Building and pest inspections
-description: Independent pre-purchase building and pest inspections with same-day reports.
-
 ## hero
 eyebrow: Same-day reports
 title: Know exactly what you're buying

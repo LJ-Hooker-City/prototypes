@@ -10,10 +10,6 @@
   Then run:  node build.mjs   (it puts these words into the pages and checks them)
 -->
 
-## meta
-title: Book a demonstration · PropCare Inspections
-description: Book a building and pest inspection online in two minutes.
-
 ## header
 eyebrow: Book online
 title: Book a demonstration

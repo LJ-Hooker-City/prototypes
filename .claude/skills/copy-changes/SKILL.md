@@ -21,6 +21,11 @@ classes, plus `data-copy` markers saying which piece of copy goes where.
 | `content/services.md` | `services.html` | `services.` |
 | `content/sample-report.md` | `sample-report.html` | `sample-report.` |
 | `content/book.md` | `book.html` | `book.` |
+| `content/seo.md` | not on the page: browser tab title, Google results, social sharing previews, `sitemap.xml`, `robots.txt` | `seo.` |
+
+Page titles (the browser tab) and descriptions are in `content/seo.md` under `## pages`, one
+section per page file (`### index`, `### services`, ...). The build warns when a title is over
+60 characters or a description over 160, because Google cuts them short.
 
 The file name is the first part of the path, and the headings and names give the rest.
 In `home.md`, `title:` under `## hero` is `home.hero.title`. To find where some text lives,
