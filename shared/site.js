@@ -38,12 +38,14 @@
     document.addEventListener('keydown', function (e) { if (e.key === 'Escape') modal.classList.add('hidden'); });
   });
 
-  /* ---------- Demo form: shows the thank-you message, sends nothing ---------- */
+  /* ---------- Demo form: shows the thank-you message and tells Amplitude about the booking; sends no form data ---------- */
   document.querySelectorAll('form[data-demo-form]').forEach(function (form) {
     form.addEventListener('submit', function (e) {
       e.preventDefault();
       var msg = form.querySelector('[data-form-success]');
       if (msg) msg.classList.remove('hidden');
+      // Amplitude: count a completed booking (the browser only sends the form once required fields are filled)
+      if (window.amplitude && typeof window.amplitude.track === 'function') window.amplitude.track('Booking');
     });
   });
 })();

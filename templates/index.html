@@ -7,6 +7,21 @@
   <title data-copy="home.meta.title"></title>
   <meta name="description" data-copy-attr="content:home.meta.description">
   <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4.1.11"></script>
+  <!-- Amplitude analytics (project "default", US): visits, page views and clicks, session replay,
+       and the "Booking" event sent by shared/site.js when the booking form is sent.
+       The key is Amplitude's public, ingestion-only project key, so it is fine in page source. -->
+  <script src="https://cdn.amplitude.com/script/e437686c765b8b87ddd245fa9e883081.js"></script>
+  <script>
+    if (!window.amplitude) {
+      console.error('[amplitude] the Amplitude script did not load: no events will be sent');
+    } else {
+      if (window.sessionReplay) window.amplitude.add(window.sessionReplay.plugin({ sampleRate: 1, serverZone: 'US' }));
+      window.amplitude.init('e437686c765b8b87ddd245fa9e883081', {
+        serverZone: 'US', // Pass 'EU' only for EU-residency projects.
+        autocapture: true,
+      });
+    }
+  </script>
 </head>
 <body class="bg-slate-50 text-slate-800 antialiased">
 
@@ -152,5 +167,7 @@
   <script src="shared/site.js"></script>
   <!-- 🎨 Style picker: change fonts, colours and borders (delete this line to remove) -->
   <script src="shared/style-picker.js"></script>
+  <!-- 📊 Booking stats: counts bookings per 100 visits (delete this line to remove) -->
+  <script src="shared/booking-stats.js"></script>
 </body>
 </html>

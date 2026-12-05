@@ -18,6 +18,7 @@ sample-report.html      BUILT: Sample inspection report: summary, tabs of findin
 book.html               BUILT: Booking form (demo only, sends nothing) and sidebar
 shared/site.js          Runs the mobile menu, tabs, pop-up and demo form
 shared/style-picker.js  🎨 Style picker (fonts, colours, borders). Every page loads it before </body>.
+shared/booking-stats.js 📊 Booking stats: bookings per 100 visits, counted in this browser only. Every page loads it.
 .claude/skills/copy-changes/  Skill for changing words (read SKILL.md before any copy change)
 ```
 
@@ -52,7 +53,9 @@ shared/style-picker.js  🎨 Style picker (fonts, colours, borders). Every page 
    pull request with a preview, so nothing is lost). If someone asks to see an alternative
    side by side, copy the template with a short descriptive name (e.g. `templates/index-dark.html`),
    build it, and say so.
-9. **It's a pretend business.** Keep the prototype banner, keep contact details obviously
+9. **Amplitude analytics** is set up in each template's `<head>` (copy those lines into any new
+   template). `shared/site.js` sends a `Booking` event when the booking form is sent.
+10. **It's a pretend business.** Keep the prototype banner, keep contact details obviously
    fake, and don't use real company names, logos or people.
-10. **Explain in plain language.** When you finish, tell the person which page(s) changed,
+11. **Explain in plain language.** When you finish, tell the person which page(s) changed,
     how to see it, and what's different, without jargon.
